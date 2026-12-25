@@ -3,7 +3,7 @@ import re
 import tomllib
 from dataclasses import dataclass, field
 
-from content import Wrong
+from content import Wrong, is_device
 
 OWNER = "skaldengine"
 FORMAT = 2
@@ -19,7 +19,7 @@ LICENCES = set(
 TEXTS = ["name", "version", "title", "about", "licence", "home", "kind"]
 LISTS = ["authors", "tags", "native"]
 RECORD = {"name", "owner", "version"}
-BLOCK = {"version", "sum", "source", "withdrawn", "blocked"}
+BLOCK = {"version", "sum", "source", "works", "withdrawn", "blocked"}
 
 
 @dataclass
@@ -27,6 +27,7 @@ class Release:
     version: str
     sum: str
     source: str = "official"
+    works: list[str] = field(default_factory=list)
     withdrawn: str | None = None
     blocked: str | None = None
 
@@ -46,7 +47,7 @@ class Record:
 
 
 def valid_name(name):
-    return isinstance(name, str) and NAME.fullmatch(name) is not None and name != "skald"
+    return isinstance(name, str) and NAME.fullmatch(name) is not None and name != "skald" and not is_device(name)
 
 
 def numbers(version):
@@ -81,7 +82,7 @@ def manifest(text):
         if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
             raise Wrong(f"{key} is a list of texts")
     if not valid_name(m.get("name")):
-        raise Wrong("name has only a-z, 0-9 and _, and is not 'skald'")
+        raise Wrong("name has only a-z, 0-9 and _, and is not 'skald' or a name like 'con'")
     if not VERSION.fullmatch(m.get("version", "")):
         raise Wrong('version has three numbers: "1.2.0"')
     if m.get("kind", "package") != "package":
@@ -111,7 +112,7 @@ def record(text):
     if set(t) - RECORD:
         raise Wrong(f"unknown keys: {', '.join(sorted(set(t) - RECORD))}")
     if not valid_name(t.get("name")):
-        raise Wrong("name has only a-z, 0-9 and _, and is not 'skald'")
+        raise Wrong("name has only a-z, 0-9 and _, and is not 'skald' or a name like 'con'")
     if t.get("owner") != OWNER:
         raise Wrong(f"owner is '{OWNER}', packages of others are not in the list yet")
     blocks = t.get("version", [])
@@ -126,8 +127,8 @@ def record(text):
 def release(block):
     if set(block) - BLOCK:
         raise Wrong(f"unknown keys in a version: {', '.join(sorted(set(block) - BLOCK))}")
-    if not all(isinstance(value, str) for value in block.values()):
-        raise Wrong("all values of a version are texts")
+    if not all(isinstance(value, str) for key, value in block.items() if key != "works"):
+        raise Wrong("all values of a version except works are texts")
     version = block.get("version", "")
     if not VERSION.fullmatch(version):
         raise Wrong(f"'{version}' is not a version, write three numbers: \"1.2.0\"")
@@ -135,6 +136,9 @@ def release(block):
         raise Wrong(f"{version}: sum is h1: and 64 digits of 0-9 and a-f")
     if block.get("source") != "official":
         raise Wrong(f"{version}: source is 'official', packages of others are not in the list yet")
+    works = block.get("works", [])
+    if not isinstance(works, list) or not all(isinstance(w, str) and WISH.fullmatch(w) for w in works):
+        raise Wrong(f'{version}: works is a list of versions of Skald: ["0.3", "0.4"]')
     for key in ["withdrawn", "blocked"]:
         if key in block and not block[key].strip():
             raise Wrong(f"{version}: {key} says why in one sentence")
@@ -145,8 +149,8 @@ def record_text(r):
     lines = [f"name = {quoted(r.name)}", f"owner = {quoted(r.owner)}"]
     for v in r.versions:
         lines += ["", "[[version]]"]
-        for key in ["version", "sum", "source", "withdrawn", "blocked"]:
-            if getattr(v, key) is not None:
+        for key in ["version", "sum", "source", "works", "withdrawn", "blocked"]:
+            if getattr(v, key):
                 lines.append(f"{key} = {quoted(getattr(v, key))}")
     return "\n".join(lines) + "\n"
 

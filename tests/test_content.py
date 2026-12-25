@@ -1,5 +1,7 @@
 import io
 import json
+import os
+import subprocess
 import unittest
 import zipfile
 
@@ -25,22 +27,32 @@ class Sum(Case):
         self.assertEqual(content.unpack(content.pack(files)), files)
         self.assertEqual(content.pack(files), content.pack(dict(reversed(files.items()))))
 
+    def test_a_folder_that_leads_away_is_refused(self):
+        (self.root / "other").mkdir()
+        there = self.root / "packages/lamp/models"
+        if os.name == "nt":
+            subprocess.run(["cmd", "/C", "mklink", "/J", there, self.root / "other"], check=True, capture_output=True)
+        else:
+            there.symlink_to(self.root / "other")
+        with self.assertRaisesRegex(Wrong, "is a link"):
+            self.repository.files("lamp")
+
+    def test_a_folder_that_is_missing_is_no_empty_one(self):
+        with self.assertRaisesRegex(Wrong, "cannot be read"):
+            content.read_folder(self.root / "nowhere")
+
+    @unittest.skipIf(os.name == "nt", "Windows has none of these")
+    def test_what_is_no_plain_file_is_refused(self):
+        os.mkfifo(self.root / "packages/lamp/a.md")
+        with self.assertRaisesRegex(Wrong, "not a plain file"):
+            self.repository.files("lamp")
+        (self.root / "packages/lamp/a.md").unlink()
+        (self.root / os.fsdecode(b"packages/lamp/\xff.md")).write_bytes(b"")
+        with self.assertRaisesRegex(Wrong, "cannot be shown"):
+            self.repository.files("lamp")
+
     def test_line_ends_count(self):
         self.assertNotEqual(content.content_sum({"a.md": b"a\n"}), content.content_sum({"a.md": b"a\r\n"}))
-
-
-class Names(unittest.TestCase):
-    def test_bad_names_are_refused(self):
-        for path in ["../a.md", "/a.md", "a//b.md", "C:/a.md", "a\\b.md", "con.md", "a/NUL/b.md", "a./b.md", "a b.md"]:
-            self.assertTrue(content.problems({path: b""}), path)
-        for path in ["a.exe", "a.dll", "a.so", "a.py", "a.ps1", "a.bat", "Makefile", "a.md.sh", ".hidden.md"]:
-            self.assertTrue(content.problems({path: b""}), path)
-
-    def test_two_names_that_differ_in_capitals_are_refused(self):
-        self.assertTrue(content.problems({"a.md": b"", "A.md": b""}))
-        self.assertTrue(content.problems({"docs/a.md": b"", "Docs/b.md": b""}))
-        self.assertTrue(content.problems({"a.md": b"", "a.md/b.md": b""}))
-        self.assertEqual(content.problems({"docs/a.md": b"", "docs/b.md": b"", "LICENSE": b""}), [])
 
 
 class Archives(unittest.TestCase):
@@ -58,6 +70,17 @@ class Archives(unittest.TestCase):
         entries = [(link, "/etc/passwd"), ("../a.md", ""), ("d/", ""), (".a.md", "")]
         for data in [b"no zip", twice, *map(self.zip, entries)]:
             with self.assertRaises(Wrong):
+                content.unpack(data)
+
+    def test_an_archive_says_why(self):
+        good = self.zip(("package.toml", ""), ("a.md", "x" * 99))
+        self.assertEqual(sorted(content.unpack(good)), ["a.md", "package.toml"])
+        for data, why in [
+            (self.zip(("a.md", "")), "package.toml is missing"),
+            (good.replace(b"a.md", b"a\0md"), "cannot be a name"),
+            (good.replace(b"xxxx", b"xxxy", 1), "cannot be read"),
+        ]:
+            with self.assertRaisesRegex(Wrong, why):
                 content.unpack(data)
 
     def test_an_archive_that_grows_too_far_is_refused(self):

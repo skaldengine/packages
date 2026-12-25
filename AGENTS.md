@@ -18,7 +18,8 @@ Then open a pull request. After the merge the workflow `Release` does the rest. 
 - To collect changes, raise the version and leave out `register.py` until the release.
 - Raise the third number for a repair, the second for something new, the first when games have to change something. While the first is 0, the second counts like the first.
 - Something is broken: write `withdrawn = "why, and which version to take"` below the `source` of that version. Something is malicious: `blocked = "why"`. Never delete a block.
-- Names have `a-z 0-9 _` and are never given out twice.
+- A version also works with a newer Skald: write `works = ["0.3", "0.4"]` below its `source`. This is allowed later too, it changes no file of the package.
+- Names have `a-z 0-9 _`, are never given out twice and are none of those Windows keeps for itself, such as `con`.
 
 ## Nothing is published yet
 
@@ -36,9 +37,12 @@ From then on every version in `registry/` is released with the next run, for goo
 | `check.py` | All rules of a pull request |
 | `register.py` | Writes a version into the registry, until `skald package publish` does it |
 | `releases.py` | GitHub, through `gh` |
+| `luau.py` | Reads scripts as Luau does, to find out whether they use the network |
 | `listing.py` | Builds the list: what a package brings and uses is read from its files |
 | `release.py` | Releases what is missing, then builds the list from the released archives |
 | `nightly.py` | Compares releases, registry and the list on the website |
+
+`tests/files/rules.json` has names and scripts with the expected answer. The engine reads packages with its own code, `crates/skald-packages/src/contents.rs`, and has to give the same answers.
 
 The forms of the files belong to the engine, `crates/skald-packages/src/{manifest,index}.rs`. The list may get new keys at any time. If a key changes its meaning, the list needs a new address with `v2/`.
 
@@ -46,6 +50,7 @@ The forms of the files belong to the engine, `crates/skald-packages/src/{manifes
 
 - `skald package check` does not run here, because no released Skald reads `format = 2`, and none for Linux has this command. In a trial, Skald 0.2.1 checked the test package on a Windows runner of GitHub in seconds, with `format` and the keys that came with it taken out.
 - Packages of others (`source = "https://…"`) and examples (`kind = "example"`) are refused or not known.
-- Nobody fills `works.toml` by itself.
+- Nobody fills in `works` by itself.
+- Whether a package uses the network is read from its scripts and from the texts in `.toml` and `.talk` files. A name that is put together while the game runs (`"skald/" .. "net"`) is not found, and neither is a module of the engine that uses the network itself, such as `skald/match`.
 
 A workflow that listens to pull requests gets no secrets and no right to write. Name foreign actions by commit.

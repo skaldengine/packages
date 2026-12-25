@@ -35,10 +35,6 @@ class Repository:
         except Wrong as e:
             raise Wrong(f"registry/{stem}.toml: {e}") from e
 
-    def works(self):
-        path = self.root / "works.toml"
-        return forms.table(path.read_text("utf-8")) if path.exists() else {}
-
     def git(self, *args):
         done = subprocess.run(["git", "-C", str(self.root), *args], capture_output=True)
         if done.returncode:

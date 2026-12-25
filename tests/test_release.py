@@ -3,7 +3,6 @@ import unittest
 
 from support import ROOT, Case, Website
 
-import listing
 from content import Wrong
 from nightly import verify
 from release import release
@@ -81,8 +80,8 @@ class Release(Case):
 
     def test_a_withdrawn_version_stays_in_the_list_with_its_reason(self):
         self.release()
-        self.edit("registry/lamp.toml", 'source = "official"', 'source = "official"\nwithdrawn = "It is dark"')
-        (self.root / "works.toml").write_text('[lamp]\n"1.0.0" = ["0.4"]\n')
+        source = 'source = "official"'
+        self.edit("registry/lamp.toml", source, source + '\nworks = ["0.4"]\nwithdrawn = "It is dark"')
         self.release()
         version = self.index()["packages"][0]["versions"][0]
         self.assertEqual((version["withdrawn"], version["works"]), ("It is dark", ["0.4"]))
@@ -118,13 +117,6 @@ class Release(Case):
 
 
 class Listing(unittest.TestCase):
-    def test_what_uses_the_network(self):
-        for text in ['require("skald/net")', "require('@skald/net')", "_net.x()"]:
-            self.assertEqual(listing.uses({"scripts/a.luau": text.encode()}), ["network"], text)
-        for text in ['-- require("skald/net")', '--[[\nrequire("skald/net")]]', 'require("skald/network")']:
-            self.assertEqual(listing.uses({"scripts/a.luau": text.encode()}), [], text)
-        self.assertEqual(listing.uses({"net/match.toml": b""}), ["network"])
-
     def test_the_keys_are_those_of_the_engine(self):
         example = json.loads((ROOT / "tests/files/index.json").read_text("utf-8"))["packages"][0]
         case = Release("test_a_second_run_changes_nothing")

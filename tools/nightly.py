@@ -15,7 +15,7 @@ def verify(repository, source, live, publishing):
     if publishing and waiting:
         raise Wrong(f"in the registry, but not released: {', '.join(waiting)}")
     archives = released(records, releases, source)
-    index = listing.listing(records, archives, repository.works())
+    index = listing.listing(records, archives)
     if live.decode() != listing.text(index):
         raise Wrong("the list on the website is not the one of the registry, start the workflow release again")
     return f"{len(archives)} archives and the list are as the registry says"

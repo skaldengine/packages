@@ -53,7 +53,7 @@ def write(folder, index):
 
 
 def release(repository, source, out, publish):
-    records, works = repository.records(), repository.works()
+    records = repository.records()
     releases = source.all()
     trial, lines = {}, []
     (out / "trial").mkdir(parents=True)
@@ -76,9 +76,9 @@ def release(repository, source, out, publish):
             raise Wrong(f"GitHub does not show these releases yet, start the run again: {', '.join(left)}")
     archives = released(records, releases, source)
     shutil.copytree(repository.root / "site", out / "site")
-    index = listing.listing(records, archives, works)
+    index = listing.listing(records, archives)
     write(out / "site", index)
-    write(out / "trial", listing.listing(records, trial | archives, works))
+    write(out / "trial", listing.listing(records, trial | archives))
     lines.append(f"the list has {len(archives)} versions of {len(index['packages'])} packages")
     return lines
 

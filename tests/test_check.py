@@ -114,13 +114,17 @@ class Check(Case):
         with self.assertRaisesRegex(Wrong, "packages of others"):
             self.found(base)
 
-    def test_works_names_what_exists(self):
+    def test_works_may_be_added_later(self):
         self.released()
-        (self.root / "works.toml").write_text('[lamp]\n"1.0.0" = ["0.3", "0.4"]\n')
-        self.assertEqual(self.found(), [])
-        (self.root / "works.toml").write_text('[lamp]\n"2.0.0" = ["0.x"]\n')
-        self.says(self.found(), "not in the registry")
-        self.says(self.found(), "has to be a list")
+        source = 'source = "official"'
+        self.edit("registry/lamp.toml", source, source + '\nworks = ["0.3", "0.4"]')
+        self.assertEqual(self.found("HEAD"), [])
+        self.assertEqual(self.repository.records()["lamp"].versions[0].works, ["0.3", "0.4"])
+        for bad in ['"0.4"', '["0.x"]', "[0.4]", '["04"]']:
+            self.edit("registry/lamp.toml", '["0.3", "0.4"]', bad)
+            with self.assertRaisesRegex(Wrong, "works is a list"):
+                self.found("HEAD")
+            self.edit("registry/lamp.toml", f"works = {bad}", 'works = ["0.3", "0.4"]')
 
 
 class Register(Case):
@@ -136,6 +140,15 @@ class Register(Case):
         self.register()
         versions = [r.version for r in self.repository.records()["lamp"].versions]
         self.assertEqual(versions, ["1.10.0", "1.0.0"])
+
+    def test_it_keeps_what_the_other_versions_say(self):
+        self.register()
+        source = 'source = "official"'
+        self.edit("registry/lamp.toml", source, source + '\nworks = ["0.4"]\nwithdrawn = "It is \\"dark\\""')
+        before = self.repository.records()["lamp"].versions[0]
+        self.raise_version("1.0.0", "1.1.0")
+        self.register()
+        self.assertEqual(self.repository.records()["lamp"].versions[1], before)
 
 
 if __name__ == "__main__":

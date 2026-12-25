@@ -15,8 +15,7 @@ A published version never changes. A broken one is marked as withdrawn, and game
 | Folder | |
 |---|---|
 | `packages/<name>/` | The files of a package |
-| `registry/<name>.toml` | Its versions and their checksums |
-| `works.toml` | Which newer versions of Skald a package was tried with. Not there yet |
+| `registry/<name>.toml` | Its versions, their checksums and the versions of Skald they were tried with |
 | `tools/`, `tests/` | Checking, releasing, building the list. Python 3.11 or newer, nothing to install |
 
 [AGENTS.md](AGENTS.md) says how to change or release a package, [docs/sum.md](docs/sum.md) how the checksum is made.

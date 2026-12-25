@@ -1,10 +1,10 @@
 import hashlib
 import json
-import re
 from dataclasses import dataclass
 
 import forms
-from content import Wrong, content_sum, unpack
+from content import Wrong, content_sum, ending, unpack
+from luau import asks_for_network
 
 FORMAT = 1
 KINDS = {
@@ -14,8 +14,6 @@ KINDS = {
     "textures": {"png", "jpg", "webp", "ktx2"},
     "sounds": {"wav", "ogg", "flac"},
 }
-COMMENT = re.compile(r"--\[(=*)\[.*?\]\1\]|--[^\n]*", re.DOTALL)
-NETWORK = re.compile(r"@?skald/net\b|\b_net\b")
 
 
 @dataclass
@@ -26,13 +24,12 @@ class Archive:
 
 def brings(files):
     counted = [path for path in files if not path.startswith("bots/")]
-    return {kind: sum(p.rpartition(".")[2] in endings for p in counted) for kind, endings in KINDS.items()}
+    return {kind: sum(ending(p) in endings for p in counted) for kind, endings in KINDS.items()}
 
 
 def uses(files):
-    scripts = (data.decode("utf-8", "replace") for path, data in files.items() if path.endswith(".luau"))
-    shared = any(path == "net.toml" or path.startswith("net/") for path in files)
-    network = shared or any(NETWORK.search(COMMENT.sub(" ", text)) for text in scripts)
+    shared = any(path.lower() == "net.toml" or path.lower().startswith("net/") for path in files)
+    network = shared or any(asks_for_network(path, data) for path, data in files.items())
     return ["network"] if network else []
 
 
@@ -50,7 +47,7 @@ def opened(name, entry, archive):
         raise Wrong(f"{name} {entry.version}: {e}") from e
 
 
-def version(entry, m, files, archive, works):
+def version(entry, m, files, archive):
     v = {
         "version": entry.version,
         "sum": entry.sum,
@@ -61,7 +58,7 @@ def version(entry, m, files, archive, works):
         },
         "official": entry.source == "official",
         "needs": m["needs"],
-        "works": works,
+        "works": entry.works,
         "native": m.get("native", []),
         "brings": brings(files),
         "uses": uses(files),
@@ -72,7 +69,7 @@ def version(entry, m, files, archive, works):
     return v
 
 
-def listing(records, archives, works):
+def listing(records, archives):
     packages = []
     for name, record in sorted(records.items()):
         entries = [entry for entry in record.versions if (name, entry.version) in archives]
@@ -82,7 +79,7 @@ def listing(records, archives, works):
             archive = archives[name, entry.version]
             files, m = opened(name, entry, archive)
             newest = newest or m
-            versions.append(version(entry, m, files, archive, works.get(name, {}).get(entry.version, [])))
+            versions.append(version(entry, m, files, archive))
         if versions:
             packages.append(head(record, newest) | {"versions": versions})
     return {"format": FORMAT, "packages": packages}

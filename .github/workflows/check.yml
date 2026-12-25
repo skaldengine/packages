@@ -18,7 +18,7 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Packages, registry and works.toml
+      - name: Packages and registry
         run: |
           set -o pipefail
           python3 tools/check.py --base HEAD^1 | tee "$GITHUB_STEP_SUMMARY"

@@ -12,7 +12,7 @@ HOW = "python tools/register.py"
 
 def folder(name, files):
     found = problems(files)
-    for needed in ["package.toml", "README.md", "CHANGELOG.md", "LICENSE"]:
+    for needed in ["README.md", "CHANGELOG.md", "LICENSE"]:
         if needed not in files:
             found.append(f"{needed} is missing")
     if "package.toml" not in files:
@@ -81,18 +81,6 @@ def history(before, now, manifests):
     return found
 
 
-def works(table, records):
-    found = []
-    for name, versions in table.items():
-        for version, wishes in versions.items() if isinstance(versions, dict) else [("", None)]:
-            if name not in records or not records[name].get(version):
-                found.append(f"works.toml names {name} {version}, which is not in the registry")
-            good = isinstance(wishes, list) and all(isinstance(w, str) and forms.WISH.fullmatch(w) for w in wishes)
-            if not good:
-                found.append(f'works.toml: {name} {version} has to be a list of versions of Skald: ["0.3", "0.4"]')
-    return found
-
-
 def check(repository, base=None):
     found, lines, manifests, sums = [], [], {}, {}
     records = repository.records()
@@ -115,7 +103,6 @@ def check(repository, base=None):
         found += [f"packages/{name}: {w}" for w in wrong]
     if before is not None:
         found += history(before, records, manifests)
-    found += works(repository.works(), records)
     return found, lines
 
 
@@ -128,7 +115,7 @@ def described(m, files, record):
 
 
 def main():
-    options = argparse.ArgumentParser(description="Check all packages, the registry and works.toml")
+    options = argparse.ArgumentParser(description="Check all packages and the registry")
     options.add_argument("--base", help="commit to compare with: what was in the registry there may not change")
     try:
         found, lines = check(Repository(), options.parse_args().base)
