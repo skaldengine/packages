@@ -1,0 +1,7 @@
+name = "platformer"
+owner = "skaldengine"
+
+[[version]]
+version = "0.1.0"
+sum = "h1:73139d9410d2bcb2792d3f8d8b0967eafa3afd4c7f487ce673379c096841f572"
+source = "official"
