@@ -11,3 +11,27 @@ two_sided = true
 folds = 0.3
 [effects_statue]
 a = { set = "effects_floor", size = 0.8, tint = [1.1, 1.1, 1.05] }
+[effects_block]
+a = { set = "effects_floor", size = 2.8 }
+[effects_floor]
+a = { set = "effects_floor", size = 2.8 }
+[effects_stone]
+a = { set = "effects_stone", size = 1.6, hex = 1 }
+[effects_mortar]
+a = { set = "effects_stone", size = 0.9, tint = [0.8, 0.78, 0.74] }
+[effects_timber]
+a = { set = "effects_timber", size = 1.2 }
+b = { set = "effects_timber", size = 1.2, tint = [1.55, 1.42, 1.22], rough = 0.85 }
+grain = true
+[effects_steel_paint]
+a = { set = "effects_steel_paint", size = 1.5 }
+b = { set = "", tint = [0.36, 0.35, 0.34], rough = 0.42, metal = 1.0 }
+[effects_galvanized]
+a = { set = "", tint = [0.46, 0.47, 0.48], rough = 0.45, metal = 1.0 }
+[effects_burlap]
+a = { set = "effects_burlap", size = 0.16, detail = 0 }
+two_sided = true
+folds = 0.3
+fabric = { fuzz = 0.3, soft = 0.6, drape = 0.3 }
+[effects_rope]
+a = { set = "effects_burlap", size = 0.16, detail = 0, tint = [0.75, 0.68, 0.55] }
