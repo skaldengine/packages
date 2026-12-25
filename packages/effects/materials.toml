@@ -1,0 +1,13 @@
+[effects_body]
+grain = true
+a = { set = "effects_timber", size = 0.35 }
+[effects_joint]
+grain = true
+a = { set = "effects_timber", size = 0.25, tint = [0.32, 0.26, 0.22], rough = 0.8 }
+[effects_cloak]
+a = { set = "effects_cloth", size = 0.3, tint = [0.42, 0.05, 0.035] }
+cloth = true
+two_sided = true
+folds = 0.3
+[effects_statue]
+a = { set = "effects_floor", size = 0.8, tint = [1.1, 1.1, 1.05] }
