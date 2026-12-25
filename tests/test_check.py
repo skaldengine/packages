@@ -83,6 +83,12 @@ class Check(Case):
         self.edit("packages/lamp/CHANGELOG.md", "## 1.0.0", "## 0.9.0")
         self.says(self.found(), "no part '## 1.0.0'")
 
+    def test_the_network_has_to_be_named(self):
+        (self.root / "packages/lamp/scripts/far.luau").write_text('return require("skald/net")\n')
+        self.says(self.found(), 'write uses = ["network"]')
+        self.edit("packages/lamp/package.toml", "[needs]", 'uses = ["network"]\n[needs]')
+        self.assertEqual(self.found(), [])
+
     def test_a_missing_or_unknown_licence_is_refused(self):
         self.edit("packages/lamp/package.toml", 'licence = "MIT"\n', "")
         self.says(self.found(), "licence is missing")
@@ -102,6 +108,7 @@ class Check(Case):
             ('skald = "0.3"', 'skald = "0.3"\nlamp = "1"', "cannot be a package it needs"),
             ('skald = "0.3"', 'skald = "0.3"\ncars = "1.2"', "it needs cars 1.2, which is not here"),
             ("[needs]", 'native = ["ai"]\n[needs]', "native = 'ai' does not exist"),
+            ("[needs]", 'uses = ["disk"]\n[needs]', "uses = 'disk' does not exist"),
             ("format = 2", "format = 2\nformat = 2", "not TOML"),
         ]:
             self.edit("packages/lamp/package.toml", old, new)

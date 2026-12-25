@@ -23,6 +23,9 @@ def folder(name, files):
         return [*found, f"package.toml: {e}"], None
     if m["name"] != name:
         found.append(f"package.toml: the name is '{m['name']}', but the folder is '{name}'")
+    for name in uses(files):
+        if name not in m.get("uses", []):
+            found.append(f'package.toml: it uses the {name}, write uses = ["{name}"] above [needs]')
     log = files.get("CHANGELOG.md", b"").decode("utf-8", "replace")
     if log and changes(log, m["version"]) is None:
         found.append(f"CHANGELOG.md has no part '## {m['version']}' that says what is new")
@@ -110,7 +113,7 @@ def described(m, files, record):
     has = ", ".join(f"{count} {kind}" for kind, count in brings(files).items() if count) or "nothing counted"
     size = sum(map(len, files.values())) / 1024
     state = "in the registry" if record and record.get(m["version"]) else f"not in the registry, see {HOW} {m['name']}"
-    used = ", ".join(uses(files)) or "nothing special"
+    used = ", ".join(sorted({*uses(files), *m.get("uses", [])})) or "nothing special"
     return f"{m['name']} {m['version']}: brings {has}, {size:.0f} KB. Uses {used}. Licence {m['licence']}. {state}"
 
 

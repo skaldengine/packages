@@ -11,15 +11,25 @@ python tools/check.py --base origin/main     # what the pull request checks
 python -m unittest discover -s tests         # only after changes to tools/ or workflows
 ```
 
-Then open a pull request. After the merge the workflow `Release` does the rest. If it breaks off, start it again, it continues.
+Then open a pull request. It also lets Skald check every package alone and the bots play its example. After the merge the workflow `Release` does the rest. If it breaks off, start it again, it continues.
 
 - A package needs `package.toml` with `format = 2`, `README.md`, `CHANGELOG.md` and `LICENSE`, and an example in `scenes/` with a bot.
+- A package that uses the network says so: `uses = ["network"]` above `[needs]`.
+- Whatever somebody else made is named in the README of the package with its licence.
 - Once a version is in the registry on `main`, its files and its sum never change. Raise the version, also for a corrected README.
 - To collect changes, raise the version and leave out `register.py` until the release.
 - Raise the third number for a repair, the second for something new, the first when games have to change something. While the first is 0, the second counts like the first.
 - Something is broken: write `withdrawn = "why, and which version to take"` below the `source` of that version. Something is malicious: `blocked = "why"`. Never delete a block.
 - A version also works with a newer Skald: write `works = ["0.3", "0.4"]` below its `source`. This is allowed later too, it changes no file of the package.
 - Names have `a-z 0-9 _`, are never given out twice and are none of those Windows keeps for itself, such as `con`.
+
+## The Skald that tries the packages
+
+`tools/engine.txt` names one commit of [skald](https://github.com/skaldengine/skald). `tools/engine.sh` builds it into `engine/`, on GitHub it is kept for the next run. The first run with a new commit takes about a quarter of an hour, the others a minute or two. `tools/examples.py` then calls `skald package check` for every package: files, scripts, scenes, and the bots, without a graphics card. A package that needs another Skald is left out, unless this version of it is new.
+
+To raise it, write the commit from `main` of Skald into the file and open a pull request. If a package breaks with it, repair the package in the same one.
+
+On your own computer it takes a Skald of that age: `skald package check lamp` in this folder. The empty `skald.toml` makes it a folder that Skald knows, with the packages in `packages/`.
 
 ## Nothing is published yet
 
@@ -35,6 +45,7 @@ From then on every version in `registry/` is released with the next run, for goo
 | `forms.py` | `package.toml` and `registry/*.toml` |
 | `repository.py` | Folders and history of this repository |
 | `check.py` | All rules of a pull request |
+| `examples.py`, `engine.sh` | Lets Skald check the packages and play their examples |
 | `register.py` | Writes a version into the registry, until `skald package publish` does it |
 | `releases.py` | GitHub, through `gh` |
 | `luau.py` | Reads scripts as Luau does, to find out whether they use the network |
@@ -48,7 +59,8 @@ The forms of the files belong to the engine, `crates/skald-packages/src/{manifes
 
 ## What is missing
 
-- `skald package check` does not run here, because no released Skald reads `format = 2`, and none for Linux has this command. In a trial, Skald 0.2.1 checked the test package on a Windows runner of GitHub in seconds, with `format` and the keys that came with it taken out.
+- The test package needs Skald 0.3 and is left out until there is one.
+- Nobody looks at the pictures: the examples run without a graphics card.
 - Packages of others (`source = "https://…"`) and examples (`kind = "example"`) are refused or not known.
 - Nobody fills in `works` by itself.
 - Whether a package uses the network is read from its scripts and from the texts in `.toml` and `.talk` files. A name that is put together while the game runs (`"skald/" .. "net"`) is not found, and neither is a module of the engine that uses the network itself, such as `skald/match`.

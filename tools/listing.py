@@ -61,7 +61,7 @@ def version(entry, m, files, archive):
         "works": entry.works,
         "native": m.get("native", []),
         "brings": brings(files),
-        "uses": uses(files),
+        "uses": sorted({*uses(files), *m.get("uses", [])}),
     }
     for key in ["withdrawn", "blocked"]:
         if getattr(entry, key) is not None:

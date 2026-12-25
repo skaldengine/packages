@@ -7,7 +7,7 @@ A package is a folder with things that several games can use: scripts, models, e
 ## How a package gets into the list
 
 1. A pull request brings the files in `packages/<name>/`, and the version with a checksum in `registry/<name>.toml`.
-2. The workflow `Check` looks at names, licence and checksum. It has no secrets and may only read.
+2. The workflow `Check` looks at names, licence and checksum, and a Skald built from its newest source plays the example of every package. It has no secrets and may only read.
 3. After the merge, the workflow `Release` packs the files into a release and puts the new list online.
 
 A published version never changes. A broken one is marked as withdrawn, and games that already use it go on working.
