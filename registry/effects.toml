@@ -2,6 +2,11 @@ name = "effects"
 owner = "skaldengine"
 
 [[version]]
+version = "0.1.1"
+sum = "h1:37325aed63c18ff27ef4943cf34d862cf4b08f964cf43d7ce3964e583ff71d44"
+source = "official"
+
+[[version]]
 version = "0.1.0"
 sum = "h1:8fda1aef24fd375b21eb71f5a234e7063176d4d924d64dd5e498bdb054c10b0f"
 source = "official"

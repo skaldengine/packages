@@ -11,8 +11,6 @@ two_sided = true
 folds = 0.3
 [effects_statue]
 a = { set = "effects_floor", size = 0.8, tint = [1.1, 1.1, 1.05] }
-[effects_block]
-a = { set = "effects_floor", size = 2.8 }
 [effects_floor]
 a = { set = "effects_floor", size = 2.8 }
 [effects_stone]
