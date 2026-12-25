@@ -1,0 +1,7 @@
+name = "duel"
+owner = "skaldengine"
+
+[[version]]
+version = "0.1.0"
+sum = "h1:f4292c01115373a40a85aca41d07f876c426e7b9126cb171a043d42ef22d8d0d"
+source = "official"
