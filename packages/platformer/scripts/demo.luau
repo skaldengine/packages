@@ -18,14 +18,14 @@ for _, name in { "jump", "air_jump", "wall_jump", "dash", "land", "slide", "stro
 end
 hero:on("land", function(speed)
     fx:burst({
-        kind = "staub", pos = who.pos, count = math.floor(speed), area = v3(0.3, 0.05, 0), vel = v2(0, 0.6),
+        kind = "dust", pos = who.pos, count = math.floor(speed), area = v3(0.3, 0.05, 0), vel = v2(0, 0.6),
         spread = 1.2, size = 0.08, life = 0.4, drag = 3, color = { 0.4, 0.5, 0.6, 0.5 },
     })
 end)
 on("touch", function(event)
     if event.by == who and table.find(event.who.tags, "spark") then
         fx:burst({
-            kind = "funke", pos = event.who.pos, count = 24, spread = 3, size = 0.04, life = 0.6, gravity = 2,
+            kind = "sparks", pos = event.who.pos, count = 24, spread = 3, size = 0.04, life = 0.6, gravity = 2,
             drag = 2, color = { 0.8, 2.4, 1.9, 1 },
         })
         event.who:remove()
