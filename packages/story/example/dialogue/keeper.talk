@@ -1,0 +1,40 @@
+// The keeper of the lantern. == begins a part, -> goes to one, * and + are answers. More: skald docs story
+== start
+if lantern.lit: -> after
+if seen("ask"): -> again
+Keeper: Mind the step. There is one, somewhere.
+Traveller: Why is it so dark here?
+Keeper (sad): The lantern went out at noon, and I am too short for it. #look:lantern
+-> ask
+
+== again
+Keeper: Still dark. I have not grown.
+-> ask
+
+== ask
+* Who lit it before? | And who used to light it?
+    Keeper: My sister. She only had to stretch.
+    ~ keeper.sister = true
+    -> ask
+* {keeper.sister} Where is she now?
+    Keeper: At the river, with a longer row of lanterns.
+    Keeper (nod): She says the bridge needs light more than we do. She is right, too.
+    -> ask
++ I can reach it.
+    -> light
++ Good night.
+    Keeper: We shall see.
+    -> end
+
+== light
+Keeper (point): Then up with you. The match is dry. #look:lantern
+~ lantern.lit = true
+@ cutscene lantern
+Keeper: There is the step.
+-> end
+
+== after
+sequence:
+    - Keeper (nod): If my sister asks, I did it myself.
+    - Keeper: It will burn until morning. So will I, it seems.
+-> end

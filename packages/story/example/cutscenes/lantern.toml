@@ -1,0 +1,33 @@
+# The lantern begins to burn. Two shots, and beside them what happens meanwhile. All keys: skald docs cutscenes
+bars = true
+blend_in = 0.8
+handheld = 0.2
+
+[[shot]]
+name = "glass"
+time = 2.6
+rig = { kind = "dolly", at = "lantern", off = [0, 0.17, 0], dist = [2.4, 1.7], height = [-0.3, -0.1], yaw = [150, 166] }
+lens = 50
+
+[[shot]]
+name = "square"
+time = 3.6
+rig = { kind = "crane", at = "lantern", off = [0, -0.8, 0], dist = [4, 8], height = [0.2, 2.4], yaw = [196, 172] }
+lens = 30
+
+[[track]]
+kind = "light"
+who = "lantern"
+key = [
+  { t = 0.9, power = 0, glow = 0 }, { t = 1.2, power = 9, glow = 0.9 }, { t = 1.5, power = 3, glow = 0.3 },
+  { t = 2.4, power = 24, glow = 1.6 },
+]
+
+[[track]]
+kind = "actor"
+who = "keeper"
+key = [{ t = 0.5, look = "lantern" }]
+
+[[track]]
+kind = "event"
+key = [{ t = 1.2, name = "lantern_lights" }]
