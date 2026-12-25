@@ -4,6 +4,7 @@ on:
     branches: [try-public]
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: try-public
   cancel-in-progress: true
