@@ -24,7 +24,7 @@ local EXPECTED = { "jump", "air_jump", "wall_jump", "dash", "land", "slide" }
 
 local function climb()
     if hero.grounded then wall = 1 end
-    if held < -0.02 and (hero.grounded or hero.wall ~= 0 and hero.vel.y < 1.5) then
+    if held < -0.02 and (hero.grounded or hero.wall ~= 0 and hero.vel.y < 0.2) then
         held = 0.3
         if not hero.grounded then
             wall = -hero.wall
