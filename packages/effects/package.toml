@@ -1,6 +1,6 @@
 format = 2
 name = "effects"
-version = "0.1.0"
+version = "0.1.1"
 title = "Effects for a fight"
 about = "Slashes, blows, spells, shields, portals and healing: 44 particle effects with light, for any game in 3D"
 licence = "Apache-2.0"
