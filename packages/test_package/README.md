@@ -1,6 +1,6 @@
 # Test package
 
-One small function. It is here to try the way from a pull request to the list, a game does not need it.
+One tiny function. It is here to try the way from a pull request to the list, a game does not need it.
 
 ```lua
 local test = require("test_package/init")
