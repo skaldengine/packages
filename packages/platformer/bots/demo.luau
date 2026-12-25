@@ -51,6 +51,13 @@ return function(dt)
     end
     last = hero.pos.x
     since, held, dash = since + dt, held - dt, dash - dt
+    if stage > #WAY then
+        local left = {}
+        for _, spark in world:all("spark") do
+            table.insert(left, `{spark.pos.x}, {spark.pos.y}`)
+        end
+        fail(`at the end of the way sparks are left at {table.concat(left, " and ")}`)
+    end
     local goal = WAY[math.min(stage, #WAY)]
     local dx, dy = goal[1] - hero.pos.x, goal[2] - hero.pos.y
     if since > 20 then fail(`stuck on the way to {goal[1]}, {goal[2]} at {hero.pos.x}, {hero.pos.y}`) end
