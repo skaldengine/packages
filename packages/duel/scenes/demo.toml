@@ -27,16 +27,12 @@ fov = 32
 
 [[entity]]
 name = "ground"
-model = "duel_block"
-paint = { duel_block = "duel_ground" }
+model = "duel_ground"
 pos = [0, -0.45, -20]
-scale = [120, 0.2, 80]
 [[entity]]
 name = "floor"
-model = "duel_block"
-paint = { duel_block = "duel_boards" }
+model = "duel_boards"
 pos = [0, -0.25, 0]
-scale = [18, 0.25, 7]
 [[place]]
 model = "duel_rail"
 rows = """

@@ -22,8 +22,6 @@ folds = 0.3
 [duel_body_dark]
 grain = true
 a = { set = "duel_timber", size = 0.35, tint = [0.52, 0.42, 0.36] }
-[duel_block]
-a = { set = "duel_boards", size = 2.0 }
 [duel_boards]
 a = { set = "duel_boards", size = 2.0 }
 [duel_ground]
