@@ -44,7 +44,7 @@ The forms of the files belong to the engine, `crates/skald-packages/src/{manifes
 
 ## What is missing
 
-- `skald package check` does not run here. No released Skald for Linux has this command, and none reads `format = 2`. Until then, run it on your computer.
+- `skald package check` does not run here, because no released Skald reads `format = 2`, and none for Linux has this command. In a trial, Skald 0.2.1 checked the test package on a Windows runner of GitHub in seconds, with `format` and the keys that came with it taken out.
 - Packages of others (`source = "https://…"`) and examples (`kind = "example"`) are refused or not known.
 - Nobody fills `works.toml` by itself.
 
