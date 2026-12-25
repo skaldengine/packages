@@ -1,0 +1,13 @@
+height = ""
+
+[env]
+sun_height = 30
+
+[camera]
+pos = [0, 1.5, 6]
+target = [0, 1, 0]
+
+[[entity]]
+name = "thing"
+pos = [0, 0, 0]
+light = { color = [1.0, 0.8, 0.5], power = 5, range = 10 }
