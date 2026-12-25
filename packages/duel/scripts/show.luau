@@ -4,10 +4,10 @@ local S = {}
 S.__index = S
 
 local SPARKS = {
-    hit = { kind = "funke", count = 26, spread = 4, size = 0.012, life = 0.3, gravity = 6 },
-    heavy = { kind = "funke", count = 60, spread = 6.5, size = 0.016, life = 0.42, gravity = 7 },
-    block = { kind = "staub", count = 10, spread = 1.4, size = 0.06, life = 0.3 },
-    land = { kind = "staub", count = 9, spread = 1.1, size = 0.09, life = 0.5 },
+    hit = { kind = "sparks", count = 26, spread = 4, size = 0.012, life = 0.3, gravity = 6 },
+    heavy = { kind = "sparks", count = 60, spread = 6.5, size = 0.016, life = 0.42, gravity = 7 },
+    block = { kind = "dust", count = 10, spread = 1.4, size = 0.06, life = 0.3 },
+    land = { kind = "dust", count = 9, spread = 1.1, size = 0.09, life = 0.5 },
 }
 
 function S.new(fight, o)

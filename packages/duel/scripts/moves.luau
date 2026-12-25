@@ -32,7 +32,7 @@ local CHOICE = {
     safe_to = { "all", "strike", "throw", "shot" },
     cancel_on = { "contact", "hit", "always" },
 }
-local function halt(damage) return math.clamp(math.floor(6 + damage / 16), 6, 14) end
+local function stop_for(damage) return math.clamp(math.floor(6 + damage / 16), 6, 14) end
 
 function M.boxes(v, at, bad)
     if #v == 0 then return {} end
@@ -158,7 +158,7 @@ function M.make(name, raw, who, at, bad)
         bad(`{at}: on_hit and on_block have to be more than {-rest}, somebody hit is stunned for at least one step`)
         m.stun, m.block_stun = math.max(m.stun, 1), math.max(m.block_stun, 1)
     end
-    if m.stop < 0 then m.stop = halt(m.damage) end
+    if m.stop < 0 then m.stop = stop_for(m.damage) end
     if m.gain < 0 then m.gain = if m.cost > 0 then 0 else m.damage end
     if m.grab and m.grab.at > m.grab.steps then
         bad(`{at} grab: at = {m.grab.at} is later than steps = {m.grab.steps}`)
