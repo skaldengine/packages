@@ -8,6 +8,7 @@ from content import Wrong, is_device
 OWNER = "skaldengine"
 FORMAT = 2
 NATIVE = {"cars", "climbing", "simulation"}
+USES = {"network"}
 NAME = re.compile(r"[a-z0-9_]+")
 SUM = re.compile(r"h1:[0-9a-f]{64}")
 NUMBER = r"(0|[1-9][0-9]{0,8})"
@@ -17,7 +18,7 @@ LICENCES = set(
     "0BSD Apache-2.0 BSD-2-Clause BSD-3-Clause BSL-1.0 CC-BY-4.0 CC0-1.0 ISC MIT MPL-2.0 OFL-1.1 Unlicense Zlib".split()
 )
 TEXTS = ["name", "version", "title", "about", "licence", "home", "kind"]
-LISTS = ["authors", "tags", "native"]
+LISTS = ["authors", "tags", "native", "uses"]
 RECORD = {"name", "owner", "version"}
 BLOCK = {"version", "sum", "source", "works", "withdrawn", "blocked"}
 
@@ -96,6 +97,9 @@ def manifest(text):
     for name in m.get("native", []):
         if name not in NATIVE:
             raise Wrong(f"native = '{name}' does not exist, there are {', '.join(sorted(NATIVE))}")
+    for name in m.get("uses", []):
+        if name not in USES:
+            raise Wrong(f"uses = '{name}' does not exist, there are {', '.join(sorted(USES))}")
     needs = m.get("needs", {})
     if not isinstance(needs, dict) or "skald" not in needs:
         raise Wrong('say which Skald it needs: [needs] skald = "0.3"')
