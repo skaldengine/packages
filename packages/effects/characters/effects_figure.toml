@@ -1,0 +1,7 @@
+model = "effects_figure"
+anims = "effects_figure"
+idle = "stand"
+radius = 0.30
+height = 1.8
+weight = 80
+print = [0, 0, 0]
