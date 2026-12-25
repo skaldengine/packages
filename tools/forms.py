@@ -10,6 +10,7 @@ FORMAT = 2
 NATIVE = {"cars", "climbing", "simulation"}
 USES = {"network"}
 NAME = re.compile(r"[a-z0-9_]+")
+TAKEN = {"skald", "engine", "game"}
 SUM = re.compile(r"h1:[0-9a-f]{64}")
 NUMBER = r"(0|[1-9][0-9]{0,8})"
 VERSION = re.compile(rf"{NUMBER}\.{NUMBER}\.{NUMBER}")
@@ -48,7 +49,7 @@ class Record:
 
 
 def valid_name(name):
-    return isinstance(name, str) and NAME.fullmatch(name) is not None and name != "skald" and not is_device(name)
+    return isinstance(name, str) and NAME.fullmatch(name) is not None and name not in TAKEN and not is_device(name)
 
 
 def numbers(version):
@@ -83,7 +84,7 @@ def manifest(text):
         if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
             raise Wrong(f"{key} is a list of texts")
     if not valid_name(m.get("name")):
-        raise Wrong("name has only a-z, 0-9 and _, and is not 'skald' or a name like 'con'")
+        raise Wrong("name has only a-z, 0-9 and _, and is not 'skald', 'engine', 'game' or a name like 'con'")
     if not VERSION.fullmatch(m.get("version", "")):
         raise Wrong('version has three numbers: "1.2.0"')
     if m.get("kind", "package") != "package":
@@ -116,7 +117,7 @@ def record(text):
     if set(t) - RECORD:
         raise Wrong(f"unknown keys: {', '.join(sorted(set(t) - RECORD))}")
     if not valid_name(t.get("name")):
-        raise Wrong("name has only a-z, 0-9 and _, and is not 'skald' or a name like 'con'")
+        raise Wrong("name has only a-z, 0-9 and _, and is not 'skald', 'engine', 'game' or a name like 'con'")
     if t.get("owner") != OWNER:
         raise Wrong(f"owner is '{OWNER}', packages of others are not in the list yet")
     blocks = t.get("version", [])
