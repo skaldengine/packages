@@ -21,7 +21,7 @@ Then open a pull request. It also lets Skald check every package alone and the b
 - Raise the third number for a repair, the second for something new, the first when games have to change something. While the first is 0, the second counts like the first.
 - Something is broken: write `withdrawn = "why, and which version to take"` below the `source` of that version. Something is malicious: `blocked = "why"`. Never delete a block.
 - A version also works with a newer Skald: write `works = ["0.3", "0.4"]` below its `source`. This is allowed later too, it changes no file of the package.
-- Names have `a-z 0-9 _`, are never given out twice and are none of those Windows keeps for itself, such as `con`.
+- Names have `a-z 0-9 _`, are never given out twice and are none of those Windows keeps for itself, such as `con`, and not `skald`, `engine` or `game`.
 
 ## The Skald that tries the packages
 
@@ -35,7 +35,7 @@ On your own computer it takes a Skald of that age: `skald package check lamp` in
 
 `Release` runs dry until the variable `PUBLISH` of this repository is `true` (*Settings, Secrets and variables, Actions, Variables*). A dry run puts the archives and the list that would come out into the artifact `trial` of the run. The list on the website has only what is really released.
 
-From then on every version in `registry/` is released with the next run, for good. So look into `trial` first. *Immutable releases* in the settings has to stay on, `Release` refuses to list a release that can be changed.
+From then on every version in `registry/` that is neither withdrawn nor blocked is released with the next run, for good. `test_package` is withdrawn, so it is never released. So look into `trial` first. *Immutable releases* in the settings has to stay on, `Release` refuses to list a release that can be changed.
 
 ## The tools
 
