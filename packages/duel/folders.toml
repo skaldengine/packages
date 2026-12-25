@@ -1,0 +1,191 @@
+[fighters]
+title = "Fighters"
+page = "duel"
+[fighters.keys]
+title = { default = "", help = "The name in the game. Empty: the name of the file" }
+about = { default = "", help = "One or two sentences for the choice of fighters" }
+character = { type = "text", need = true, help = "A file in characters/" }
+like = { type = "text", help = "Another fighter this one is a variant of" }
+health = { default = 1000, range = [1, 100000], help = "Life at the start of a round" }
+paint = { type = "table", help = "Other materials: { cloth = \"cloth_red\" }" }
+tint = { type = "list", help = "A color over everything: [1, 0.9, 0.8]" }
+scale = { default = 1, range = [0.2, 5], help = "Size of the figure. The boxes stay as they are" }
+order = { default = 0, help = "Place in the choice of fighters" }
+[fighters.table.body]
+stand = { default = [-0.28, 0, 0.30, 1.72], help = "Where it can be hit: [back, bottom, front, top] in metres" }
+crouch = { default = [-0.30, 0, 0.34, 1.12], help = "The same while it crouches" }
+air = { default = [-0.28, 0.25, 0.30, 1.6], help = "The same in the air" }
+width = { default = 0.6, help = "How close the two can stand" }
+walk = { default = 2.7, help = "Forward, in m/s" }
+back = { default = 2.1, help = "Backward, in m/s" }
+[fighters.table.dash]
+steps = { default = 17, help = "Length in steps of 1/60 s" }
+speed = { default = 6.6, help = "In m/s" }
+[fighters.table.backdash]
+steps = { default = 22, help = "Length in steps of 1/60 s" }
+speed = { default = 5.2, help = "In m/s" }
+safe = { default = 7, help = "So many steps at the start nothing hits" }
+[fighters.table.jump]
+ready = { default = 4, help = "Steps on the ground before it leaves" }
+up = { default = 7.4, help = "In m/s" }
+side = { default = 2.7, help = "Forward, in m/s" }
+back = { default = 2.4, help = "Backward, in m/s" }
+gravity = { default = 21, help = "In m/s²" }
+land = { default = 3, help = "Steps after the landing" }
+[fighters.table.clips]
+stand = { default = "guard", help = "A clip in anims/ of the character" }
+crouch = { default = "crouch" }
+walk = { default = "", help = "Empty: the engine makes the steps" }
+back = { default = "", help = "Empty: the engine makes the steps" }
+dash = { default = "dash" }
+backdash = { default = "backdash" }
+jump = { default = "jump" }
+land = { default = "crouch" }
+block = { default = "block" }
+block_low = { default = "block_low" }
+hit = { default = "hit" }
+hit_low = { default = "hit_low" }
+fall = { default = "fall" }
+down = { default = "down" }
+rise = { default = "rise" }
+hold = { default = "held", help = "While it is thrown" }
+part = { default = "part", help = "When it gets out of a throw" }
+win = { default = "win" }
+intro = { default = "" }
+[fighters.named.move]
+title = { default = "", help = "The name in the list of moves" }
+input = { type = "any", need = true, help = "Direction and button, 6 is forward: \"236+light\". Or a list of several" }
+from = { default = "", choice = ["", "ground", "stand", "crouch", "air"], help = "Empty: found out from the input" }
+kind = { default = "normal", choice = ["normal", "command", "special", "super", "throw"], help = "What others can cancel into" }
+level = { default = "", choice = ["", "high", "mid", "low", "over", "throw"], help = "Low has to be blocked crouching, over standing, high goes over a crouching one" }
+priority = { default = 0, help = "Counts first if two moves fit the same input" }
+after = { type = "list", help = "Only after one of these moves" }
+startup = { default = 5, range = [0, 600], help = "Steps before it can hit" }
+active = { default = 2, range = [1, 600], help = "Steps in which it hits" }
+recovery = { default = 8, range = [0, 600], help = "Steps until the fighter is free" }
+hits = { default = 1, range = [1, 60], help = "How often it hits" }
+gap = { default = 4, range = [0, 600], help = "Steps between the hits" }
+damage = { default = 30, help = "Of every hit" }
+chip = { default = 0, help = "Damage when it is blocked" }
+cost = { default = 0, help = "Meter it needs" }
+gain = { default = -1, help = "Meter it gives. −1: as much as its damage" }
+least = { default = 0, range = [0, 1], help = "Share of the damage that is left in a long combo" }
+scale = { default = 1, help = "Times the damage of a combo that begins with it, from the second hit on" }
+on_hit = { default = 2, help = "So many steps earlier than the other one it is free after a hit" }
+on_block = { default = -2, help = "The same after a block" }
+stun = { default = 0, help = "Steps the other one is stunned, instead of on_hit" }
+block_stun = { default = 0, help = "The same after a block, instead of on_block" }
+stop = { default = -1, help = "Steps both stand still at the hit. −1: from the damage" }
+freeze = { default = -1, help = "Steps everything stands still at the start of a super. −1: from the rules" }
+push = { default = 0.4, help = "Metres the other one is pushed by a hit" }
+push_block = { default = 0.5, help = "The same after a block" }
+launch = { type = "list", help = "Knocks down: speed [away, up] in m/s" }
+wall = { default = false, help = "Bounces off the wall" }
+hard = { default = false, help = "No quick rise after it" }
+juggle = { default = 1, help = "How much it counts against the limit in the air" }
+armour = { default = 0, help = "So many hits it goes through" }
+box = { type = "list", help = "Where it hits: [back, bottom, front, top] in metres, or a list of them" }
+limb = { type = "list", help = "Where the fighter can be hit in addition" }
+body = { type = "list", help = "Where the fighter can be hit instead of its usual box" }
+low = { default = false, help = "Counts as crouching" }
+step = { type = "list", help = "Movement: [[first step, last step, m/s]]" }
+safe = { type = "list", help = "Nothing hits it from … to …: [1, 6]" }
+safe_to = { default = "all", choice = ["all", "strike", "throw", "shot"], help = "What does not hit it" }
+cancel = { type = "list", help = "Moves or kinds that can follow at once: [\"special\", \"super\"]" }
+cancel_for = { default = 12, help = "So many steps after the hit" }
+cancel_on = { default = "contact", choice = ["contact", "hit", "always"], help = "After what" }
+clip = { type = "text", need = true, help = "A clip in anims/ of the character" }
+at = { default = -1, help = "Second of the clip at which it hits. −1: the event \"hit\"" }
+sound = { default = "", help = "At the start" }
+hit_sound = { default = "", help = "At the hit" }
+effect = { default = "", help = "At the start" }
+hit_effect = { default = "", help = "At the hit" }
+shake = { default = 0, help = "How much the picture shakes" }
+grab = { type = "table", help = "What a throw does once it has caught somebody" }
+shot = { type = "table", help = "What flies" }
+leap = { type = "table", help = "A jump that belongs to the move" }
+
+[duels]
+title = "Rules of a duel"
+page = "duel"
+[duels.keys]
+title = { default = "" }
+rounds = { default = 2, range = [1, 20], help = "So many a fighter has to win" }
+time = { default = 60, help = "Seconds of a round, 0 for no end" }
+width = { default = 14, help = "Metres from wall to wall" }
+start = { default = 2.6, help = "Metres between the two at the start" }
+apart = { default = 6.4, help = "Farther they cannot get from each other" }
+buffer = { default = 6, help = "Steps an early button is remembered" }
+motion = { default = 12, help = "Steps between two directions of a motion" }
+charge = { default = 40, help = "Steps a direction in brackets has to be held" }
+double = { default = 12, help = "Steps between two taps for a dash" }
+scaling = { default = [1, 1, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3], help = "Share of the damage of the 1st, 2nd, … hit of a combo" }
+least = { default = 0.1, help = "Less than this share it never is" }
+juggle = { default = 5, help = "Hits in the air until the other one is safe" }
+weight = { default = 0.05, help = "How much faster it falls with every hit" }
+fall = { default = 19, help = "Gravity of a falling one in m/s²" }
+refill = { default = false, help = "Life comes back after a combo, for training" }
+seed = { default = 0, help = "0: every duel is different" }
+[duels.table.meter]
+most = { default = 300, help = "0 for no meter" }
+bar = { default = 100 }
+start = { default = 0 }
+hit = { default = 0.5, help = "Share of the gain after a hit" }
+block = { default = 0.25, help = "After a block" }
+hurt = { default = 0.25, help = "For the one that is hit" }
+keep = { default = true, help = "Into the next round" }
+[duels.table.counter]
+damage = { default = 1.2, help = "Times the damage when it hits into a move" }
+stun = { default = 4, help = "Steps more" }
+[duels.table.down]
+steps = { default = 34 }
+quick = { default = 12, help = "With a quick rise" }
+rise = { default = 20 }
+safe = { default = 5, help = "Steps after the rise in which no throw works" }
+[duels.table.pause]
+intro = { default = 100 }
+fight = { default = 50 }
+over = { default = 200 }
+super = { default = 34 }
+part = { default = 22 }
+[duels.table.camera]
+height = { default = 1.12 }
+fov = { default = 32 }
+near = { default = 5.6 }
+far = { default = 9.6 }
+side = { default = 1.5 }
+rise = { default = 0.45 }
+follow = { default = 9 }
+lift = { default = 0.35 }
+[duels.table.sounds]
+hit = { default = "" }
+heavy = { default = "" }
+block = { default = "" }
+whiff = { default = "" }
+throw = { default = "" }
+part = { default = "" }
+jump = { default = "" }
+land = { default = "" }
+shot = { default = "" }
+super = { default = "" }
+ko = { default = "" }
+round = { default = "" }
+win = { default = "" }
+[duels.table.effects]
+hit = { default = "" }
+heavy = { default = "" }
+block = { default = "" }
+counter = { default = "" }
+land = { default = "" }
+super = { default = "" }
+ko = { default = "" }
+[duels.named.level]
+react = { default = 18, help = "Steps until it sees what the other one does" }
+block = { default = 0.6, range = [0, 1] }
+punish = { default = 0.5, range = [0, 1] }
+combo = { default = 0.5, range = [0, 1] }
+throw = { default = 0.12, range = [0, 1] }
+jump = { default = 0.06, range = [0, 1] }
+air = { default = 0.5, range = [0, 1] }
+attack = { default = 0.5, range = [0, 1] }
+wait = { default = 16 }

@@ -1,0 +1,24 @@
+[duel_body]
+grain = true
+a = { set = "duel_timber", size = 0.35 }
+[duel_joint]
+grain = true
+a = { set = "duel_timber", size = 0.25, tint = [0.32, 0.26, 0.22], rough = 0.8 }
+[duel_cloak]
+a = { set = "duel_cloth", size = 0.3, tint = [0.62, 0.60, 0.56] }
+cloth = true
+two_sided = true
+folds = 0.3
+[duel_cloak_red]
+a = { set = "duel_cloth", size = 0.3, tint = [0.62, 0.05, 0.03] }
+cloth = true
+two_sided = true
+folds = 0.3
+[duel_cloak_blue]
+a = { set = "duel_cloth", size = 0.3, tint = [0.04, 0.14, 0.50] }
+cloth = true
+two_sided = true
+folds = 0.3
+[duel_body_dark]
+grain = true
+a = { set = "duel_timber", size = 0.35, tint = [0.52, 0.42, 0.36] }

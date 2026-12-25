@@ -1,0 +1,34 @@
+[[group]]
+name = "duel"
+label = { en = "Duel", de = "Duell" }
+
+[[action]]
+name = "duel_light"
+label = { en = "Light blow", de = "Leichter Schlag" }
+group = "duel"
+keys = ["KeyU", "KeyJ"]
+pad = ["West"]
+[[action]]
+name = "duel_medium"
+label = { en = "Medium blow", de = "Mittlerer Schlag" }
+group = "duel"
+keys = ["KeyI"]
+pad = ["North"]
+[[action]]
+name = "duel_heavy"
+label = { en = "Heavy blow", de = "Schwerer Schlag" }
+group = "duel"
+keys = ["KeyO"]
+pad = ["East"]
+[[action]]
+name = "duel_special"
+label = { en = "Special move", de = "Spezialangriff" }
+group = "duel"
+keys = ["KeyK"]
+pad = ["RightTrigger2"]
+[[action]]
+name = "duel_throw"
+label = { en = "Throw", de = "Wurf" }
+group = "duel"
+keys = ["KeyL"]
+pad = ["RightTrigger"]

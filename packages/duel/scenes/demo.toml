@@ -1,0 +1,78 @@
+height = ""
+
+[env]
+sun_angle = 160
+sun_height = 26
+sun_color = [1.0, 0.76, 0.52]
+sun_strength = 6.0
+sun_size = 1.2
+moon = false
+sky = 0.8
+clouds = 0.5
+zenith = [0.07, 0.14, 0.32]
+horizon = [0.50, 0.42, 0.38]
+fog = 0.006
+fog_height = 12
+exposure = 1.0
+contrast = 1.1
+vignette = 0.3
+wind = 0.5
+snow_cover = 0
+snowfall = 0
+
+[camera]
+pos = [0, 1.57, 7]
+target = [0, 1.12, 0]
+fov = 32
+
+[[entity]]
+name = "ground"
+model = "duel_block"
+paint = { duel_block = "duel_ground" }
+pos = [0, -0.45, -20]
+scale = [120, 0.2, 80]
+[[entity]]
+name = "floor"
+model = "duel_block"
+paint = { duel_block = "duel_boards" }
+pos = [0, -0.25, 0]
+scale = [18, 0.25, 7]
+[[place]]
+model = "duel_rail"
+rows = """
+-7.2 0 -3.3
+-4.8 0 -3.3
+-2.4 0 -3.3
+0    0 -3.3
+2.4  0 -3.3
+4.8  0 -3.3
+7.2  0 -3.3
+"""
+[[place]]
+model = "duel_banner"
+rows = """
+-6.0 -0.25 -4.2 12
+-3.0 -0.25 -4.6 -8
+3.0  -0.25 -4.6 9
+6.0  -0.25 -4.2 -14
+"""
+[[place]]
+model = "duel_column"
+rows = """
+-8.6 -0.25 -3.1
+8.6  -0.25 -3.1
+0    -0.25 -7.5
+-9.5 -0.25 -9.0
+9.5  -0.25 -9.0
+"""
+[[place]]
+model = "duel_tree"
+rows = """
+-14 -0.25 -16 20
+-6  -0.25 -20 80
+2   -0.25 -18 140
+9   -0.25 -19 210
+16  -0.25 -15 300
+-20 -0.25 -26 33
+21  -0.25 -27 65
+"""

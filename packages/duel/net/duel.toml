@@ -1,0 +1,5 @@
+[state]
+duel_step = "0..999999"
+duel_left = "0..99999"
+duel_right = "0..99999"
+duel_sum = "0..999999"
