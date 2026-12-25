@@ -1,0 +1,33 @@
+name: Try
+on:
+  push:
+    branches: [try-public]
+permissions:
+  contents: read
+concurrency:
+  group: try-public
+  cancel-in-progress: true
+jobs:
+  engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: bash tools/engine.sh
+      - run: tar czf engine.tar.gz engine
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: engine
+          path: engine.tar.gz
+          retention-days: 3
+  add:
+    needs: engine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libasound2t64 libudev1 > /dev/null
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download ${{ github.run_id }} -R ${{ github.repository }} -n engine && tar xzf engine.tar.gz
+      - run: bash tools/try.sh
