@@ -3,5 +3,5 @@ owner = "skaldengine"
 
 [[version]]
 version = "0.1.0"
-sum = "h1:f4292c01115373a40a85aca41d07f876c426e7b9126cb171a043d42ef22d8d0d"
+sum = "h1:6da0f4c4df0391c6b1f153218f565f9c91f4fe0d619fc048ceef21bad881a87e"
 source = "official"

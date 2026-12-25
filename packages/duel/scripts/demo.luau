@@ -17,9 +17,9 @@ end)
 local function begin(wish: string)
     if game then game:remove() end
     store.wish, store.result, rest = wish, nil, 0
-    local seats = if wish == "watch"
-        then { { level = "hard" }, { level = "hard" } }
-        else { { input = input }, { level = LEVEL } }
+    local seats = { { input = input }, { level = LEVEL } }
+    if wish == "watch" then seats = { { level = "hard" }, { level = "hard" } } end
+    if wish == "training" then seats[2] = { dummy = true } end
     game = duel.new({
         fighters = { "rook", "vale" },
         rules = RULES,

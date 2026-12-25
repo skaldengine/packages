@@ -34,6 +34,7 @@ function S.new(fight, o)
         local e = world:spawn(desc)
         e.solid = false
         e.accel = 4000
+        e.yaw, e.mirrored = -f.face * (90 + s.turn), f.face < 0
         s.gravity[i] = e.gravity
         s.e[i] = e
         s.known[i] = clips.survey(e, who)

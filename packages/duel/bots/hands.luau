@@ -50,8 +50,15 @@ return function()
     end
     at += 1
     if at <= #tape then return tape[at] end
+    local seen = {}
+    for name in store.moves do
+        table.insert(seen, name)
+    end
+    table.sort(seen)
     for _, name in EXPECTED do
-        if not store.moves[`1 {name}`] then fail(`the input for '{name}' did not bring it`) end
+        if not store.moves[`1 {name}`] then
+            fail(`the input for '{name}' did not bring it, only: {table.concat(seen, ", ")}`)
+        end
     end
     if not store.events.throw then fail("the throw caught nobody") end
     if not store.events.shot then fail("the bolt did not fly") end
