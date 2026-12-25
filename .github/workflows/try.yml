@@ -18,4 +18,8 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: gh run download 51857139388 -R ${{ github.repository }} -n engine && tar xzf engine.tar.gz
-      - run: bash tools/try.sh $(cat tools/try.txt)
+      - run: bash tools/try.sh platformer platformer2d
+      - if: always()
+        run: rm -rf ~/.cache/skald && bash tools/try.sh effects thirdperson
+      - if: always()
+        run: rm -rf ~/.cache/skald && bash tools/update.sh
