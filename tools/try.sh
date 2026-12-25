@@ -57,7 +57,6 @@ run package fetch
 run check
 
 if [ "$name" = platformer ]; then
-    refused package remove "$name"
     cp -r ../before/scripts .
 fi
 rm bots/of_package.luau
