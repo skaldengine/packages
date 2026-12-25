@@ -1,0 +1,63 @@
+height = ""
+
+[env]
+sun_angle = 205
+sun_height = 7
+sun_color = [1.0, 0.70, 0.46]
+sun_strength = 2.6
+moon = false
+sky = 0.45
+clouds = 0.45
+zenith = [0.05, 0.08, 0.17]
+horizon = [0.28, 0.23, 0.22]
+fog = 0.004
+fog_height = 14
+exposure = 1.15
+contrast = 1.1
+wind = 0.4
+snow_cover = 0
+snowfall = 0
+
+[camera]
+pos = [0, 1.9, 6.4]
+target = [0, 1.0, 0]
+fov = 50
+
+[[entity]]
+name = "ground"
+model = "effects_block"
+paint = { effects_block = "effects_floor" }
+pos = [0, -0.2, -6]
+scale = [60, 0.2, 40]
+[[entity]]
+name = "figure"
+character = "effects_figure"
+pos = [-2.6, 0, 0]
+rot = [-90, 0, 0]
+[[entity]]
+name = "statue"
+model = "effects_figure"
+paint = { effects_body = "effects_statue", effects_joint = "effects_statue", effects_cloak = "effects_statue" }
+pos = [3.4, 0, -1]
+rot = [160, 0, 0]
+collider = { shape = "cylinder", size = [0.3, 0.9], offset = [0, 0.9, 0] }
+[[entity]]
+name = "stone"
+model = "effects_stone"
+pos = [-4.4, 0, -4]
+collider = { shape = "box", size = [1, 0.8, 0.2], offset = [0, 0.8, 0] }
+[[entity]]
+name = "wood"
+model = "effects_wood"
+pos = [-1.5, 0, -4]
+collider = { shape = "box", size = [1, 0.9, 0.13], offset = [0, 0.9, 0] }
+[[entity]]
+name = "metal"
+model = "effects_metal"
+pos = [1.5, 0, -4]
+collider = { shape = "cylinder", size = [0.4, 0.65], offset = [0, 0.65, 0] }
+[[entity]]
+name = "flesh"
+model = "effects_flesh"
+pos = [4.4, 0, -4]
+collider = { shape = "box", size = [0.4, 0.65, 0.28], offset = [0, 0.65, 0] }
