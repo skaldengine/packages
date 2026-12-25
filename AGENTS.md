@@ -11,7 +11,7 @@ python tools/check.py --base origin/main     # what the pull request checks
 python -m unittest discover -s tests         # only after changes to tools/ or workflows
 ```
 
-Then open a pull request. It also lets Skald check every package alone and the bots play its example. After the merge the workflow `Release` does the rest. If it breaks off, start it again, it continues.
+Then open a pull request. It also lets Skald check every package alone and the bots play its example. Merge it only after a yes, see [A merge publishes for good](#a-merge-publishes-for-good). After the merge the workflow `Release` does the rest. If it breaks off, start it again, it continues.
 
 - A package needs `package.toml` with `format = 2`, `README.md`, `CHANGELOG.md` and `LICENSE`, and an example in `scenes/` with a bot.
 - A package that uses the network says so: `uses = ["network"]` above `[needs]`.
@@ -21,7 +21,7 @@ Then open a pull request. It also lets Skald check every package alone and the b
 - Raise the third number for a repair, the second for something new, the first when games have to change something. While the first is 0, the second counts like the first.
 - Something is broken: write `withdrawn = "why, and which version to take"` below the `source` of that version. Something is malicious: `blocked = "why"`. Never delete a block.
 - A version also works with a newer Skald: write `works = ["0.3", "0.4"]` below its `source`. This is allowed later too, it changes no file of the package.
-- Names have `a-z 0-9 _`, are never given out twice and are none of those Windows keeps for itself, such as `con`.
+- Names have `a-z 0-9 _`, are never given out twice and are none of those Windows keeps for itself, such as `con`, and not `skald`, `engine` or `game`.
 
 ## The Skald that tries the packages
 
@@ -31,11 +31,19 @@ To raise it, write the commit from `main` of Skald into the file and open a pull
 
 On your own computer it takes a Skald of that age: `skald package check lamp` in this folder. The empty `skald.toml` makes it a folder that Skald knows, with the packages in `packages/`.
 
-## Nothing is published yet
+## A merge publishes for good
 
-`Release` runs dry until the variable `PUBLISH` of this repository is `true` (*Settings, Secrets and variables, Actions, Variables*). A dry run puts the archives and the list that would come out into the artifact `trial` of the run. The list on the website has only what is really released.
+The variable `PUBLISH` of this repository is `true` (*Settings, Secrets and variables, Actions, Variables*). After every merge `Release` releases each version in `registry/` that is neither withdrawn nor blocked and has no release yet. That cannot be taken back: the files of a released version stay as they are, and its number is used up. `test_package` is withdrawn, so it is never released.
 
-From then on every version in `registry/` is released with the next run, for good. So look into `trial` first. *Immutable releases* in the settings has to stay on, `Release` refuses to list a release that can be changed.
+Who may merge what adds a version:
+
+- A pull request that adds a version to `registry/`, or takes `withdrawn` or `blocked` away from one that was never released, is merged only after the maintainer of Skald, or the agent who coordinates the work for them, has said yes to this very pull request. Green checks are not a yes, and neither is a yes to another one.
+- If the files of the package change after the yes, ask again.
+- Whoever wrote the package does not give the yes. So open the pull request, say what it would publish, and wait.
+- To merge work that is not to be published yet, leave out `register.py`: without a block in `registry/` nothing is released.
+- Afterwards look at the run of `Release`: it names what it has published.
+
+*Immutable releases* in the settings has to stay on, `Release` refuses to list a release that can be changed. With another value of `PUBLISH` it runs dry: it publishes nothing and puts the archives and the list that would come out into the artifact `trial` of the run.
 
 ## The tools
 
