@@ -1,0 +1,5 @@
+# What can be made. "forge" is the anvil in the scene
+[blade]
+needs = { iron = 2, wood = 1 }
+at = "forge"
+secs = 0.8

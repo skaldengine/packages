@@ -1,0 +1,3 @@
+# What is true in the story. Conversations change it, quests ask for it
+[smith]
+paid = { value = false, note = "The smith has the blade" }
