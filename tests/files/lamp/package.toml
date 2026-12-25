@@ -1,0 +1,9 @@
+format = 2
+name = "lamp"
+version = "1.0.0"
+title = "Lamp"
+about = "A lamp"
+licence = "MIT"
+
+[needs]
+skald = "0.3"
