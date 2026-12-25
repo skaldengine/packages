@@ -1,0 +1,7 @@
+# Made by 'skald sound new', which replaces the files in sounds/ when you repeat it. Delete these lines to stop that.
+# skald sound new duel_land --like land --seed 1 --versions 2
+[sound.duel_land]
+volume = -7
+size = 0.7
+vary = 1.5
+vary_pitch = 0.04

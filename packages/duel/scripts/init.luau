@@ -98,7 +98,7 @@ function G:step(c1, c2)
     local s = self.fight.s
     local before = { v3(s[1].x, s[1].y, 0), v3(s[2].x, s[2].y, 0) }
     core.step(self.fight, c1, c2)
-    self.boxes:hear(c1, c2)
+    boxes.hear(self.boxes, c1, c2)
     hud.hear(self.hud)
     self.view:stepped(before)
     if s.phase == "over" and not self.over then
@@ -137,12 +137,12 @@ function G:tick(dt)
     if self.o.camera then self.view:look(dt) end
 end
 function G:draw()
-    if self.show_boxes then self.boxes:boxes(self.view) end
+    if self.show_boxes then boxes.boxes(self.boxes, self.view) end
     if self.o.hud then hud.draw(self.hud, self.dt) end
-    if self.show_data then self.boxes:data() end
+    if self.show_data then boxes.data(self.boxes) end
     if self.show_inputs then
-        self.boxes:inputs(1)
-        if not self.o.training then self.boxes:inputs(2) end
+        boxes.inputs(self.boxes, 1)
+        if not self.o.training then boxes.inputs(self.boxes, 2) end
     end
     self.dt = 0
 end

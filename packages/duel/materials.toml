@@ -22,3 +22,28 @@ folds = 0.3
 [duel_body_dark]
 grain = true
 a = { set = "duel_timber", size = 0.35, tint = [0.52, 0.42, 0.36] }
+[duel_block]
+a = { set = "duel_boards", size = 2.0 }
+[duel_boards]
+a = { set = "duel_boards", size = 2.0 }
+[duel_ground]
+a = { set = "duel_ground", size = 1.2, hex = 1 }
+[duel_stone]
+a = { set = "duel_stone", size = 1.6, hex = 1 }
+[duel_timber]
+a = { set = "duel_timber", size = 1.2 }
+b = { set = "duel_timber", size = 1.2, tint = [1.55, 1.42, 1.22], rough = 0.85 }
+grain = true
+[duel_iron]
+a = { set = "", tint = [0.30, 0.29, 0.28], rough = 0.5, metal = 1.0 }
+[duel_awning]
+a = { set = "duel_cloth", size = 0.4, detail = 0, tint = [0.55, 0.05, 0.03] }
+two_sided = true
+folds = 0.3
+fabric = { fuzz = 0.3, soft = 0.6, drape = 0.3 }
+[duel_bark]
+a = { set = "duel_timber", size = 0.8, tint = [0.42, 0.34, 0.28] }
+[duel_needles]
+a = { set = "", tint = [0.05, 0.10, 0.045], rough = 0.8 }
+sss = 0.25
+evergreen = true
