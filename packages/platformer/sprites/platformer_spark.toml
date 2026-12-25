@@ -1,0 +1,3 @@
+glow = "platformer_spark_g"
+cell = [20, 20]
+foot = [10, 10]
