@@ -22,11 +22,14 @@ local WAY = {
 }
 local EXPECTED = { "jump", "air_jump", "wall_jump", "dash", "land", "slide" }
 
-local function climb(goal)
-    if hero.pos.y > goal[2] - 0.1 then return 1 end
-    if held < -0.05 and (hero.grounded or hero.wall == wall and hero.vel.y < 1.5) then
-        held = 0.22
-        if not hero.grounded then wall = -wall end
+local function climb()
+    if hero.grounded then wall = 1 end
+    if held < -0.02 and (hero.grounded or hero.wall ~= 0 and hero.vel.y < 1.5) then
+        held = 0.3
+        if not hero.grounded then
+            wall = -hero.wall
+            return hero.wall
+        end
     end
     return wall
 end
@@ -60,7 +63,7 @@ return function(dt)
         return { x = if goal.hop then 0 else 1, y = 0, jump = goal.jump or goal.hop }
     end
     local x = if math.abs(dx) < 0.2 then 0 else math.sign(dx)
-    if goal.climb then x = climb(goal) end
+    if goal.climb then x = climb() end
     local again = dash > 0.2 and dash < 0.42
     local now = dash < 0.1 and dash + dt >= 0.1
     return { x = x, y = if goal.swim then clamp(dy * 2, -1, 1) else 0, jump = held > 0 or again, dodge = now }
