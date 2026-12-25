@@ -31,8 +31,12 @@ folder=$(find "$store" -maxdepth 1 -name "$name-*")
 sum=$(sed -n 's/^sum = "\(.*\)"/\1/p' packages.lock)
 curl -fsSL https://skaldengine.github.io/packages/v1/index.json | grep -F "$sum"
 
-echo "--- play the example of the package in this game"
-sed 's#^-- scene: demo#-- scene: '"$name"'/demo#' "$folder/bots/demo.luau" > bots/of_package.luau
+echo "--- play the package in this game"
+if [ -e "$root/tools/try/$name.luau" ]; then
+    cp "$root/tools/try/$name.luau" bots/of_package.luau
+else
+    sed 's#^-- scene: demo#-- scene: '"$name"'/demo#' "$folder/bots/demo.luau" > bots/of_package.luau
+fi
 head -2 bots/of_package.luau
 run test of_package
 
