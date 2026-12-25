@@ -20,6 +20,6 @@ jobs:
         run: gh run download 51857139388 -R ${{ github.repository }} -n engine && tar xzf engine.tar.gz
       - run: bash tools/try.sh platformer platformer2d
       - if: always()
-        run: rm -rf ~/.cache/skald && bash tools/try.sh effects thirdperson
+        run: mkdir -p ~/.cache/skald && chmod -R u+w ~/.cache/skald && rm -rf ~/.cache/skald && bash tools/try.sh effects thirdperson
       - if: always()
-        run: rm -rf ~/.cache/skald && bash tools/update.sh
+        run: mkdir -p ~/.cache/skald && chmod -R u+w ~/.cache/skald && rm -rf ~/.cache/skald && bash tools/update.sh
