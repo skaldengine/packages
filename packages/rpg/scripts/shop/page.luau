@@ -83,12 +83,16 @@ function X.open(id)
             table.insert(note, U.text(tr("ui.purse", nil, "Purse"), "caption", { wrap = false }))
             table.insert(note, price(purse, money))
         end
-        local left = U.column({ gap = 12, U.text(tr("ui.for_sale", nil, "For sale"), "caption"), wares(id, money) })
+        local left = U.column({
+            gap = 12,
+            U.text(tr("ui.for_sale", nil, "For sale"), "caption", { wrap = false }),
+            wares(id, money),
+        })
         local row = U.row({ w = "grow", gap = 30, left })
         if d.buys > 0 then
             table.insert(row, U.column({
                 gap = 12,
-                U.text(tr("ui.you_sell", nil, "Your goods"), "caption"),
+                U.text(tr("ui.you_sell", nil, "Your goods"), "caption", { wrap = false }),
                 mine(id, money),
             }))
         end

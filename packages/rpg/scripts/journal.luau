@@ -57,7 +57,7 @@ function J.pages.quests()
             on = function() if q.state == "active" then Q.follow(q.id) end end,
         }))
     end
-    local d = { line(now.title, "heading") }
+    local d = { line(now.title, "heading", { w = "grow" }) }
     for _, s in now.steps do
         local text = s.text .. (if s.of then `  <gold>{s.count} / {s.of}</>` else "")
         local dot = U.icon({ icon = "dot", size = 13, color = GOLD })
@@ -88,7 +88,7 @@ function J.pages.codex()
         end
         table.insert(rows, entry("codex", e.id, e.title, { icon = "book", note = if e.new then "●" else nil }))
     end
-    local d = { line(now.title, "heading"), line(now.text, "body", { size = 19, w = "grow" }) }
+    local d = { line(now.title, "heading", { w = "grow" }), line(now.text, "body", { size = 19, w = "grow" }) }
     if now.picture then table.insert(d, 1, U.image({ image = now.picture, h = 280 })) end
     return book(rows, d)
 end

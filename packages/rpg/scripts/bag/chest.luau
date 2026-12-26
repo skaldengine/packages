@@ -32,7 +32,7 @@ local function side(box, title, pack, there)
                 else nil,
         }
     end)
-    return U.column({ gap = 14, U.text(title, "caption", { color = C.dim }), shelf })
+    return U.column({ gap = 14, U.text(title, "caption", { wrap = false, color = C.dim }), shelf })
 end
 local function about()
     local at = P.chosen("chest")

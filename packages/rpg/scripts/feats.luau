@@ -110,7 +110,7 @@ on_draw(function()
             U.column({
                 w = "grow",
                 gap = 4,
-                U.text(tr("ui.feat_new", nil, "Achievement"), "caption", { color = C.accent }),
+                U.text(tr("ui.feat_new", nil, "Achievement"), "caption", { wrap = false, color = C.accent }),
                 U.text(F.name(n.id), "small", { w = "grow", size = 20, color = C.text }),
             }),
         }),

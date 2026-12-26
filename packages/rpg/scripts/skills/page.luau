@@ -135,7 +135,7 @@ local function about(s)
         U.text(s.name, "heading", { w = "grow" }),
     }
     if s.levels > 1 then
-        table.insert(rows, U.text(`{tr("ui.rank", nil, "Rank")} {s.level} / {s.levels}`, "caption"))
+        table.insert(rows, U.text(`{tr("ui.rank", nil, "Rank")} {s.level} / {s.levels}`, "caption", { wrap = false }))
     end
     if s.text ~= "" then table.insert(rows, U.text(s.text, "body", { w = "grow", size = 18 })) end
     local names = {}

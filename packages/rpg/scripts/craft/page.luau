@@ -104,7 +104,7 @@ function X.body(page, at)
     if work then work.page = page end
     local d = craft.recipe(now.id)
     local needs = { gap = 8, w = 330 }
-    table.insert(needs, U.text(tr("ui.needs", nil, "Needed"), "caption"))
+    table.insert(needs, U.text(tr("ui.needs", nil, "Needed"), "caption", { wrap = false }))
     for _, p in sorted(d.needs) do
         table.insert(needs, part(p[1], p[2]))
     end
@@ -112,15 +112,16 @@ function X.body(page, at)
         table.insert(needs, part(tool, 1, true))
     end
     if #sorted(d.gives) > 1 then
-        table.insert(needs, U.text(tr("ui.gives", nil, "Gives"), "caption"))
+        table.insert(needs, U.text(tr("ui.gives", nil, "Gives"), "caption", { wrap = false }))
         for _, p in sorted(d.gives) do
-            table.insert(needs, U.text(`{bag.name(p[1])} ×{p[2]}`, "small"))
+            table.insert(needs, U.text(`{bag.name(p[1])} ×{p[2]}`, "small", { wrap = false }))
         end
     end
     local mine = work and work.id == now.id
     if mine then
         table.insert(needs, U.bar({ w = 330, h = 8, value = work.done / work.secs }))
-        table.insert(needs, U.text(tr("ui.working", nil, "Working") .. ` ×{work.left}`, "small", { color = C.dim }))
+        local text = `{tr("ui.working", nil, "Working")} ×{work.left}`
+        table.insert(needs, U.text(text, "small", { wrap = false, color = C.dim }))
     elseif now.can then
         table.insert(needs, U.hint("menu_ok", tr("ui.make", nil, "Make")))
         if craft.most(now.id) > 1 then
