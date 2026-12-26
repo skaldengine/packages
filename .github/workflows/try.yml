@@ -1,0 +1,30 @@
+name: Try
+on:
+  push:
+    branches: [try-examples]
+permissions:
+  contents: read
+concurrency:
+  group: try-examples
+  cancel-in-progress: true
+jobs:
+  games:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CARGO_INCREMENTAL: 0
+      GIT_TERMINAL_PROMPT: 0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: engine
+          key: engine-${{ runner.os }}-${{ hashFiles('tools/engine.txt', 'tools/engine.sh') }}
+      - run: bash tools/engine.sh
+      - run: python3 tools/try_games.py engine games
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: games
+          path: games
+          retention-days: 7
