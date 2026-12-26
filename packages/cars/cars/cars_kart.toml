@@ -1,0 +1,7 @@
+preset = "kart"
+title = "Kart"
+model = "cars_kart"
+[front]
+wheel = "cars_kart_front"
+[rear]
+wheel = "cars_kart_rear"

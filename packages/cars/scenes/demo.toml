@@ -1,0 +1,62 @@
+height = ""
+
+[env]
+sun_angle = 238
+sun_height = 34
+sun_color = [1.0, 0.86, 0.68]
+sun_strength = 8.5
+moon = false
+sky = 1.0
+clouds = 0.45
+aurora = 0.0
+zenith = [0.085, 0.20, 0.46]
+horizon = [0.60, 0.58, 0.56]
+fog = 0.003
+exposure = 0.95
+contrast = 1.1
+vignette = 0.25
+wind = 0.5
+snowfall = 0.0
+snow_cover = 0.0
+
+[sound]
+ground = "grass"
+
+[camera]
+pos = [-4, 2.5, 42]
+target = [0, 1, 30]
+fov = 60
+
+[[entity]]
+name = "meadow"
+model = "cars_meadow"
+pos = [0, 0, 0]
+[[entity]]
+name = "yard"
+model = "cars_yard"
+pos = [0, 0.03, 0]
+collider = { shape = "box", size = [30, 0.125, 45], offset = [0, -0.125, 0] }
+
+[[entity]]
+name = "player"
+car = "cars_kart"
+pos = [0, 0.08, 34]
+[[entity]]
+name = "other"
+car = "cars_kart"
+paint = { cars_paint = "cars_paint_blue", cars_helmet = "cars_paint_blue" }
+pos = [22, 0.08, 4]
+
+[[place]]
+model = "cars_cone"
+collider = { shape = "cylinder", size = [0.13, 0.25], offset = [0, 0.25, 0] }
+mass = 1.2
+tags = ["cone"]
+rows = """
+0 0.04 24
+0 0.04 15
+0 0.04 6
+0 0.04 -3
+0 0.04 -12
+0 0.04 -21
+"""
