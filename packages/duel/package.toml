@@ -10,4 +10,4 @@ home = "https://github.com/skaldengine/packages/tree/main/packages/duel"
 uses = ["network"]
 
 [needs]
-skald = "0.2"
+skald = "0.3"
