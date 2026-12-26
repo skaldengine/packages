@@ -29,7 +29,7 @@ jobs:
           git -C ../source fetch -q --depth 1 https://github.com/skaldengine/skald "$(cat tools/engine.txt)"
           git -C ../source checkout -q FETCH_HEAD
           rustup toolchain install stable --profile minimal
-          (cd ../source && cargo +stable build --locked --profile fast -p skald-cli)
+          (cd ../source && cargo +stable build --locked --profile fast -p skald-cli && cargo +stable test --locked --profile fast -p skald-fetch)
           mkdir engine
           cp -r ../source/target/fast/skald.exe ../source/shaders ../source/assets engine/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -40,6 +40,10 @@ jobs:
           compression-level: 1
   trial:
     needs: engine
+    strategy:
+      fail-fast: false
+      matrix:
+        hold: ['0.15', '0.5']
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
@@ -50,4 +54,8 @@ jobs:
           path: engine
       - env:
           PYTHONUTF8: 1
-        run: python tools/windows.py engine
+        shell: bash
+        run: |
+          sed -i 's/time.sleep(0.15)/time.sleep(${{ matrix.hold }})/' tools/held_files.py
+          grep -n 'time.sleep' tools/held_files.py
+          python tools/windows.py engine
