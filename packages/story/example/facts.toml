@@ -1,0 +1,5 @@
+# What is true in the story. Conversations ask for it and change it: skald docs quests
+[lantern]
+lit = { value = false, note = "The lantern on the square burns" }
+[keeper]
+sister = { value = false, note = "The keeper has spoken of the sister" }

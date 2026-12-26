@@ -1,0 +1,7 @@
+name = "story"
+owner = "skaldengine"
+
+[[version]]
+version = "0.1.0"
+sum = "h1:ff3bbf77c221a3480cf796f633d9336f4f2ff6e09c368c9f54ab4100e798d5b1"
+source = "official"

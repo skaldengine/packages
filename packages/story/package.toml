@@ -1,0 +1,12 @@
+format = 2
+name = "story"
+version = "0.1.0"
+title = "Conversations and cutscenes"
+about = "Conversations with answers, camera and gestures, cutscenes from a file, subtitles, voices"
+licence = "Apache-2.0"
+authors = ["Skald"]
+tags = ["story", "dialogue", "cutscene", "subtitles", "camera"]
+home = "https://github.com/skaldengine/packages/tree/main/packages/story"
+
+[needs]
+skald = "0.3"

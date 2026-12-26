@@ -1,0 +1,12 @@
+# Who speaks. The name in square brackets is the name in the .talk files
+[Keeper]
+name = "Keeper"
+entity = "keeper"                   # the thing in the scene
+color = [0.93, 0.74, 0.44, 1]
+gestures = ["speak"]                # some lines get this movement
+anim = { nod = "nod", no = "shake", point = "point" }
+[Traveller]
+name = "You"
+entity = "hero"
+player = true                       # speaks the answers
+color = [0.72, 0.82, 0.95, 1]
