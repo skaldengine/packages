@@ -1,0 +1,43 @@
+name: Try
+on:
+  push:
+    branches: [try-windows]
+permissions:
+  contents: read
+concurrency:
+  group: try-windows
+  cancel-in-progress: true
+jobs:
+  engine:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: engine
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: engine
+          key: engine-${{ runner.os }}-${{ hashFiles('tools/engine.txt') }}
+      - if: steps.engine.outputs.cache-hit != 'true'
+        env:
+          CARGO_INCREMENTAL: 0
+        run: |
+          git init -q ../source
+          git -C ../source fetch -q --depth 1 https://github.com/skaldengine/skald "$(cat tools/engine.txt)"
+          git -C ../source checkout -q FETCH_HEAD
+          rustup toolchain install stable --profile minimal
+          (cd ../source && cargo +stable build --locked --profile fast -p skald-cli)
+          mkdir engine
+          cp -r ../source/target/fast/skald.exe ../source/shaders ../source/assets engine/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: engine
+          path: engine
+          retention-days: 3
+          compression-level: 1
+      - env:
+          PYTHONUTF8: 1
+        run: python tools/windows.py engine/skald.exe
