@@ -70,7 +70,7 @@ def table(text):
         raise Wrong(f"this is not TOML: {e}") from e
 
 
-def manifest(text):
+def manifest(text, kind="package"):
     m = table(text)
     if m.get("format") != FORMAT:
         raise Wrong(f"write format = {FORMAT} at the top")
@@ -87,8 +87,9 @@ def manifest(text):
         raise Wrong("name has only a-z, 0-9 and _, and is not 'skald', 'engine', 'game' or a name like 'con'")
     if not VERSION.fullmatch(m.get("version", "")):
         raise Wrong('version has three numbers: "1.2.0"')
-    if m.get("kind", "package") != "package":
-        raise Wrong("leave kind out, only packages are possible so far")
+    if m.get("kind", "package") != kind:
+        only = "leave kind out, an example belongs into examples/"
+        raise Wrong(only if kind == "package" else f'write kind = "{kind}"')
     for key in ["title", "about", "licence"]:
         if not m.get(key, "").strip():
             raise Wrong(f"{key} is missing")
@@ -109,6 +110,8 @@ def manifest(text):
             raise Wrong(f"needs names '{name}', which cannot be a package it needs")
         if not isinstance(wish, str) or not WISH.fullmatch(wish):
             raise Wrong(f"needs.{name} is not a version, write one to three numbers: \"1.2\"")
+    if kind == "example" and set(needs) != {"skald"}:
+        raise Wrong("needs of an example names only skald, its packages are in game.toml")
     return m
 
 

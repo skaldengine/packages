@@ -1,0 +1,5 @@
+title = "The Maze"
+start = "start"
+
+[packages]
+lamp = "1"

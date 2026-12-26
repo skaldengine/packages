@@ -6,6 +6,7 @@ from support import ROOT, Case, Website
 from content import Wrong
 from nightly import verify
 from release import release
+from shelf import SITE
 
 
 class Release(Case):
@@ -23,6 +24,9 @@ class Release(Case):
 
     def index(self, folder="site"):
         return json.loads((self.out / folder / "v1/index.json").read_text("utf-8"))
+
+    def live(self, url):
+        return (self.out / "site" / url.removeprefix(f"{SITE}/")).read_bytes()
 
     def test_a_dry_run_publishes_nothing_and_shows_the_list(self):
         self.says(self.release(publish=False), "would publish lamp-1.0.0")
@@ -44,11 +48,11 @@ class Release(Case):
 
     def test_a_second_run_changes_nothing(self):
         self.release()
-        list_before, writes = (self.out / "site/v1/index.json").read_bytes(), self.website.writes()
+        list_before, writes = self.live("v1/index.json"), self.website.writes()
         self.release()
-        self.assertEqual((self.out / "site/v1/index.json").read_bytes(), list_before)
+        self.assertEqual(self.live("v1/index.json"), list_before)
         self.assertEqual(self.website.writes(), writes)
-        self.assertIn("1 archives", verify(self.repository, self.website.source(), list_before, True))
+        self.assertIn("1 archives", verify(self.repository, self.website.source(), self.live, True))
 
     def test_a_run_that_broke_off_is_continued(self):
         for step in ["upload", "edit"]:
@@ -112,8 +116,8 @@ class Release(Case):
 
     def test_the_night_finds_an_old_list(self):
         self.release()
-        with self.assertRaisesRegex(Wrong, "the list on the website"):
-            verify(self.repository, self.website.source(), b'{"format": 1}', True)
+        with self.assertRaisesRegex(Wrong, "v1/index.json on the website"):
+            verify(self.repository, self.website.source(), lambda url: b'{"format": 1}', True)
 
 
 class Listing(unittest.TestCase):
