@@ -1,8 +1,13 @@
 # Packages for Skald
 
-A package is a folder with things that several games can use: scripts, models, effects, whole scenes. This repository will hold the packages of the game engine [Skald](https://github.com/skaldengine/skald), and it builds the [list](https://skaldengine.github.io/packages/v1/index.json) that Skald will install them from.
+A package is a folder with things that several games can use: scripts, models, effects, whole scenes. This repository holds the packages of the game engine [Skald](https://github.com/skaldengine/skald), and it builds the [list](https://skaldengine.github.io/packages/v1/index.json) that Skald installs them from.
 
-**There is nothing to install yet.** No released Skald reads this list, and so far there is only a package for testing. How packages work today is in the [documentation of Skald](https://skaldengine.github.io/skald/docs/packages.html).
+```sh
+skald package search jump        # what there is for that
+skald package add effects       # into the game whose folder you are in
+```
+
+This works with the [nightly](https://github.com/skaldengine/skald/releases/tag/nightly) of Skald and from Skald 0.3 on. Skald 0.2.x does not know the list. More is in the [documentation of Skald](https://skaldengine.github.io/skald/docs/packages.html).
 
 ## How a package gets into the list
 
