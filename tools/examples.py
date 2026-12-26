@@ -30,11 +30,14 @@ def number(said):
 
 def suits(repository, version, base):
     before = repository.records_at(base) if base else {}
+    records = repository.records()
     chosen, lines, found = [], [], []
     for name in repository.packages():
         m = forms.manifest(repository.files(name).get("package.toml", b"").decode("utf-8", "replace"))
         wish = m["needs"]["skald"]
-        if forms.takes(wish, version):
+        entry = records[name].get(m["version"]) if name in records else None
+        works = entry.works if entry else []
+        if any(forms.takes(w, version) for w in [wish, *works]):
             chosen.append(name)
             continue
         text = f"{name} {m['version']} needs Skald {wish}, this is {version}"
