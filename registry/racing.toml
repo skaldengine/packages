@@ -1,0 +1,7 @@
+name = "racing"
+owner = "skaldengine"
+
+[[version]]
+version = "0.1.0"
+sum = "h1:8c28774abee8dee9cf6592dcb794b232f0193b6a36b2d6e7ab06dde6f1cac05d"
+source = "official"
