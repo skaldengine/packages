@@ -1,0 +1,25 @@
+name: Try outside
+on:
+  push:
+    branches: [try-outside]
+
+permissions:
+  contents: read
+
+jobs:
+  outside:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: engine
+          key: engine-${{ runner.os }}-${{ hashFiles('tools/engine.txt', 'tools/engine.sh') }}
+      - name: Skald
+        run: bash tools/engine.sh
+      - name: The published example, far from this repository
+        shell: bash
+        run: bash tools/outside.sh 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
