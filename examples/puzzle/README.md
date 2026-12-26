@@ -24,4 +24,18 @@ Keep `skald dev` running: every file you save appears at once.
 | the garden around it | `scenes/start.toml` |
 | other keys | `input.toml`. Players change them in the settings too |
 
+A new level is a `[[level]]` in `levels.toml`. `way` is one solution, with R L U D for right, left, up and down:
+
+```toml
+[[level]]
+name = "Two steps"
+hint = "Push the stone to the right"
+map = '''
+#######
+#@$._.#
+#######
+'''
+way = "RR"
+```
+
 `skald test` plays every level with the solution under `way`, so you notice when a level cannot be solved. Squares: `skald docs skald/grid`.
