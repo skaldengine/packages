@@ -32,12 +32,22 @@ jobs:
           (cd ../source && cargo +stable build --locked --profile fast -p skald-cli)
           mkdir engine
           cp -r ../source/target/fast/skald.exe ../source/shaders ../source/assets engine/
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: engine
           path: engine
           retention-days: 3
           compression-level: 1
+  trial:
+    needs: engine
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: engine
+          path: engine
       - env:
           PYTHONUTF8: 1
         run: python tools/windows.py engine/skald.exe
