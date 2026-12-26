@@ -23,4 +23,12 @@ Keep `skald dev` running: every file you save appears at once.
 | the look of the figure | `characters/wanderer.toml`, movements in `anims/wanderer.toml` |
 | other keys | `input.toml`. Players change them in the settings too |
 
+The jump is one line. `speed` and `jump` are in metres per second, `jumps` counts the one from the ground too:
+
+```lua
+move = { speed = 5.6, sprint = 1.25, jump = 8.4, jumps = 2, gravity = 21, air = 0.55 },
+```
+
+After that see whether the islands still fit: `skald test` lets a bot run to the end, and it fails when it gets stuck. A coin is one more line in the `rows` of the first `[[place]]` in `scenes/start/things.toml`.
+
 Several players on one screen: `skald docs skald/players`. All parts: `skald docs building-blocks`.

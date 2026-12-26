@@ -37,4 +37,8 @@ Keep `skald dev` running: every file you save appears at once.
 | how many may join | `players` in `net.toml` |
 | other keys | `input.toml`. Players change them in the settings too |
 
+For a start set `rate = 640` (shots per minute) or `damage = 17` in `weapons/repeater.toml`. A match of your own is a copy of `matches/clash.toml` under a new name, and that name in `MATCHES` at the top of `scripts/start.luau`. A fourth gun is a file in `weapons/`, and its name in `[loadouts]` of every match file that shall have it.
+
+`skald test` lets three bots play: one a match alone with five others, one with two people at one screen, one with three people over a line with loss and delay.
+
 Other kinds of match: `skald docs matches`. More about guns: `skald docs weapons`.

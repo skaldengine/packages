@@ -26,4 +26,8 @@ Keep `skald dev` running: every file you save appears at once.
 | what stands on the screen | `scripts/desk.luau` |
 | other keys | `input.toml`. Players change them in the settings too |
 
+In `wildlife.toml`, `again = 0.5` is how many days pass until the next favour, `start = 3` how many there are at the beginning. The rules in `sims/wildlife.toml` decide whether the numbers rise and fall in waves or one kind dies out.
+
+`skald test` lets a bot make it rain with the mouse, then help whichever kind gets rare.
+
 `skald sim run --days 10` lets the meadow live without a window, `skald sim balance` tries values.

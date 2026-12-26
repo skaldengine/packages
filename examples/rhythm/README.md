@@ -22,4 +22,8 @@ Keep `skald dev` running: every file you save appears at once.
 | how the figure dances | `anims/dance.toml` |
 | other keys | `input.toml`. Players change them in the settings too |
 
+For a start set `bpm` of a song. In a bar of `play` a word is half a beat, a dot is a rest, and the digits before the note are the keys: `2E5` is E5 on the second key, `14C5` is C5 on the first and fourth key together.
+
+`skald test` lets a bot play every song. It leaves out a note now and then and is a little early or late.
+
 Bars, beats and hits: `skald docs skald/beat`.

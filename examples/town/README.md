@@ -27,4 +27,13 @@ Keep `skald dev` running: every file you save appears at once.
 | what stands on the screen | `scripts/desk.luau` |
 | other keys | `input.toml`. Players change them in the settings too |
 
+In `town.toml`, `goal = 100` and `mood = 0.5` say when the game is won, and `gift = 28` is what the king pays for everybody who comes on top. Change a price or a need in `sims/town.toml` and see without a window what follows:
+
+```sh
+skald sim run --days 10
+skald sim balance --days 10 --try KEY=1,2,4
+```
+
+`skald test` lets a bot build the first house with the mouse and then do what the hints on the screen say.
+
 `skald sim run --days 10` lets the town live without a window, `skald sim balance` tries values.

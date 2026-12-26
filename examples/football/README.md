@@ -36,4 +36,8 @@ Keep `skald dev` running: every file you save appears at once.
 | the camera | `look` in `scripts/show.luau` |
 | other keys | `input.toml`. Players change them in the settings too |
 
+For a start set `secs = 180` under `[match]`, `speed = [13, 25]` in metres per second under `[shot]` or `bounce = 0.55` under `[ball]` in `balance.toml`.
+
+`skald test` lets three bots play: one a whole match and the beginning of another, one with two people at one keyboard, one with three people over a line with loss and delay.
+
 For another sport begin with `scripts/ball.luau`, which says how the ball flies and bounces, and `scripts/touch.luau`, which says what one may do with it.

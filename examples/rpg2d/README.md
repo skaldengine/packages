@@ -35,3 +35,5 @@ Keep `skald dev` running: every file you save appears at once.
 | other keys | `input.toml`. Players change them in the settings too |
 
 A new person is an entity with `parts.use` in `scenes/start.toml`, a line in `TALK` in `scripts/people.luau`, an entry in `dialogue/cast.toml` and a file in `dialogue/`.
+
+`skald test` lets a bot talk to everybody, finish the quests, save and load on the way and beat the collector. `skald docs dialogue` and `skald docs quests` explain the files in `dialogue/` and `quests/`.

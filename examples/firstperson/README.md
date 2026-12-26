@@ -26,4 +26,14 @@ Keep `skald dev` running: every file you save appears at once.
 | the hints | `HINTS` in `scripts/start.luau` |
 | other keys | `input.toml`. Players change them in the settings too |
 
+How the figure moves is one line. `speed` is in metres per second, `slide` and `wall` switch the slide and the run along walls:
+
+```lua
+local me = player.new(hero, { kind = "first", move = { speed = 4.6, slide = true, wall = true, jump = 6.8 } })
+```
+
+`CORES = 3` in the same file is how many cores open the way out.
+
+`skald test` lets a bot run the whole way. It fails when it gets stuck or arrives without the cores.
+
 Weapons, matches between teams and games over a network: `skald docs weapons`, `skald docs matches`.

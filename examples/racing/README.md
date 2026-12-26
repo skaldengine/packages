@@ -26,4 +26,8 @@ Keep `skald dev` running: every file you save appears at once.
 | another time of day | `[env]` in `scenes/start.toml` |
 | other keys | `input.toml`. Players change them in the settings too |
 
+In `SKILLS`, `level` 1 uses all the grip there is, and `pace` is a limit in metres per second. `preset` in `cars/kart.toml` may also be `hatchback`, `muscle`, `gt`, `rally` or `truck`.
+
+`skald test` lets a bot drive with wheel and pedals like a player. It must not come last.
+
 Pit stops, replays, a split screen and races over the network are a few lines each: `skald docs racing`. A workshop with parts, championships, liveries, weather in the race and points for drifting: `skald docs racing-game`.

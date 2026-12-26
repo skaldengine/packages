@@ -27,4 +27,8 @@ Keep `skald dev` running: every file you save appears at once.
 | what raiders do | `scripts/raiders.luau` |
 | other keys | `input.toml`. Players change them in the settings too |
 
+For a start set `secs = 62` under `[day]`, or `count = [4, 7, 11]` under `[night]`: raiders per night. A new thing to build is a `[[piece]]` with a model, its price, health and height, and an action of the same name in `input.toml`.
+
+`skald test` lets a bot fell trees, build three sides of a wall, pick mushrooms, keep the fire burning and fight beside it for two nights.
+
 Day and night come from the sky: `skald docs weather`.

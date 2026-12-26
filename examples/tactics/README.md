@@ -25,4 +25,8 @@ Keep `skald dev` running: every file you save appears at once.
 | the rules | `scripts/field.luau` |
 | other keys | `input.toml`. Players change them in the settings too |
 
+For a start set `move = 4` or `reach = [1, 1]` of a figure in `units.toml`, both in squares. A new kind of figure is an entry there with a letter of its own as `sign`, which may then stand in the maps.
+
+`skald test` lets a bot play every battle with the mouse. Because nothing depends on luck, one changed number may be what makes it lose. Then decide whether the number or the bot is wrong.
+
 Squares, ways and sight: `skald docs skald/grid`.

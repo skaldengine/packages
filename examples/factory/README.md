@@ -27,4 +27,15 @@ Keep `skald dev` running: every file you save appears at once.
 | what stands on the screen | `scripts/desk.luau` |
 | other keys | `input.toml`. Players change them in the settings too |
 
+For a start set `goal = 100` in `factory.toml`. A recipe in `sims/works.toml` looks like this:
+
+```toml
+[recipe.board]
+from = { iron_sheet = 1, coil = 3 }
+makes = { board = 1 }
+seconds = 4
+```
+
+`skald test` lets a bot draw the first belt with the mouse, build the line for boards, pay for every piece and let the clock run fast.
+
 `skald sim run --ticks 2400 --books` lets the factory work for five minutes without a window, `skald sim why` says what is stuck.

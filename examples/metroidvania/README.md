@@ -32,6 +32,16 @@ Keep `skald dev` running: every file you save appears at once.
 | the pictures | `sprites/` and `tiles/`: paint over them, the size stays. `_n` is the relief of a picture, `_g` what shines |
 | other keys | `input.toml`. Players change them in the settings too |
 
-A new room is a hole in the map and an entry in `rooms.toml`. It appears on the map of the game by itself, once somebody has been there. A door is an opening that two rooms share.
+A new room is a hole in the map and an entry in `rooms.toml`. It appears on the map of the game by itself, once somebody has been there. A door is an opening that two rooms share. The cave is 100 tiles wide and 48 high, and its rooms fill it, so this one stands on twelve new rows at the top of the map:
+
+```toml
+# rooms.toml
+[[room]]
+name = "The Forgotten Attic"
+area = [0, 48, 20, 60]      # left, bottom, right, top in tiles
+ambient = [0.24, 0.30, 0.50]
+```
+
+`skald test` lets two bots play. One finds the three relics, loads a saved game before the last hall, beats the warden and leaves through the gate. The other one fetches hearts beside the main way.
 
 What was found is in `store.run`, under the tile it lies on. A heart that you move is a new one for a game saved before.

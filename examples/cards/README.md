@@ -23,4 +23,21 @@ Keep `skald dev` running: every file you save appears at once.
 | how a card looks | `M.card` in `scripts/face.luau`, icons in `ui.toml` |
 | other keys | `input.toml`. Players change them in the settings too |
 
+A new card needs no script. Its text is made from its numbers:
+
+```toml
+# cards.toml
+[riposte]
+name = "Riposte"
+art = "blade"               # an icon from ui.toml
+cost = 1
+block = 4
+damage = 7
+start = 1                   # so many are in the first deck. A card with 2 or more is not offered after a fight
+```
+
+Something that no card can do yet is one more `if` in `effects` in `scripts/fight.luau`.
+
+`skald test` lets a bot play the card that is worth most for its energy. It may try three times.
+
 Piles and hands: `skald docs skald/deck`, `skald docs skald/hand`.

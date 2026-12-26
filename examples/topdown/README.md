@@ -24,4 +24,8 @@ Keep `skald dev` running: every file you save appears at once.
 | what enemies do | `hunt` in `scripts/start.luau`, or a mind from a file: `skald docs ai` |
 | other keys | `input.toml`. Players change them in the settings too |
 
+In `balance.toml`, `every = 0.13` under `[gun]` is the time between two shots in seconds. `count` and `together` under `[waves]` say how many come and how many at once. Both lists need the same length.
+
+`skald test` lets a bot shoot the nearest it can see and keep away from it. It has to survive three waves.
+
 Several players on one screen: `skald docs skald/players`.

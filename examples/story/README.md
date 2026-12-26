@@ -28,4 +28,14 @@ Keep `skald dev` running: every file you save appears at once.
 | the valley | `scenes/start.toml` |
 | other keys | `input.toml`. Players change them in the settings too |
 
+For a start give Wren one more answer under `== ask` in `dialogue/wren.talk`. `*` is an answer that can be given once, `+` one that stays, `~` changes a fact, `->` leads on:
+
+```c
+* Is it always this foggy?
+    Wren: Only when somebody asks.
+    -> ask
+```
+
+`skald eval "facts.stone.lit = true"` jumps ahead while `skald dev` runs. `skald test` lets a bot talk to Wren, find the three splinters, save and load on the way, light the stone and come back.
+
 `skald story` shows how far the story is, `skald text export` prepares it for translation: `skald docs texts`.
