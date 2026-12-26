@@ -1,0 +1,8 @@
+# What one pays with, what can be worn, what a new game begins with, and what is in the chests
+money = "coin"
+slots = ["hand"]
+[items]
+coin = 6
+[box.cart]
+title = "Chest by the path"
+items = { iron = 2, coin = 4 }

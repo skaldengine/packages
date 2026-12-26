@@ -1,0 +1,8 @@
+# Experience until the next level, and what a level brings
+first = 10
+grow = 1.5
+most = 5
+points = 0
+[[gift]]
+level = 2
+text = "The smith greets you first"

@@ -1,0 +1,10 @@
+# What the stall sells. Without a price the value of items.toml counts
+title = "The stall"
+text = "\"I do not give it away. I nearly do.\""
+buys = 0.5
+[[stock]]
+item = "wood"
+count = 5
+[[stock]]
+item = "iron"
+price = 8

@@ -1,0 +1,165 @@
+# A smithy in a meadow, seen from above. Items, shop, recipe, quest and conversation are in files of their own. In the
+# package they lie below example/.
+[canvas]
+style = "pixel"
+height = 11.25              # metres from the lower to the upper edge of the screen
+texels = 16                 # points of a picture per metre
+gravity = 0                 # seen from above nothing falls
+at = [8, 6]
+bounds = [0, 0, 30, 18]
+ambient = [0.72, 0.70, 0.74]
+[canvas.follow]
+who = "hero"
+offset = [0, 0.8]
+dead = [1.4, 1.0]
+[canvas.sun]
+dir = [0.7, -0.7]
+front = 0.5
+color = [1.0, 0.86, 0.64]
+power = 0.8
+shadow = false
+[canvas.look]
+bloom = 0.4
+vignette = 0.3
+
+[[layer]]
+name = "floor"
+[[layer]]
+name = "main"
+sort = "y"                  # what stands lower on the screen is in front
+
+[[map]]
+name = "grass"
+tiles = "rpg_meadow"
+layer = "floor"
+rows = '''
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+'''
+[[map]]
+name = "path"
+tiles = "rpg_meadow"
+layer = "floor"
+order = 1
+rows = '''
+..............................
+..............................
+..............................
+..............................
+..............................
+..............................
+..............................
+..............................
+..............::..............
+..............::..............
+.............:::::::::::::::::
+::::::::::::::::::::::::::::::
+::::::::::::::................
+..............................
+..............................
+..............................
+..............................
+..............................
+'''
+
+[[entity]]
+name = "hero"
+sprite = "rpg_hero"
+pos = [8, 6]
+body = { kind = "mover", size = [0.6, 0.45], corner = 0.3 }
+[[entity]]
+name = "smith"
+sprite = "rpg_smith"
+pos = [15, 10]
+body = { size = [0.8, 0.45] }
+parts.story_talk = { talk = "smith", reach = 2.1, offset = [0, 1.9, 0] }
+
+# ---------------- Three things that offer something
+[[entity]]
+name = "chest"
+sprite = { image = "rpg_chest", clip = "shut" }
+pos = [10, 8.5]
+body = { size = [1.3, 0.5] }
+parts.offer = { box = "cart" }            # [box.cart] in bag.toml
+[[entity]]
+name = "stall"
+sprite = "rpg_crate"
+pos = [20.5, 6.8]
+body = { size = [1.1, 0.6] }
+parts.offer = { shop = "stall" }          # shops/stall.toml
+[[entity]]
+name = "anvil"
+sprite = "rpg_anvil"
+pos = [18, 10]
+body = { size = [1.2, 0.5] }
+parts.offer = { craft = "forge", text = "Forge" }   # recipes with at = "forge"
+
+# ---------------- Around them
+[[entity]]
+sprite = { image = "rpg_house", clip = "lit", glow = 1.2 }
+pos = [15.5, 12.8]
+body = { size = [6.2, 2.4] }
+[[entity]]
+sprite = { image = "rpg_lamp", clip = "lit", glow = 1.2 }
+pos = [12.4, 9.6]
+body = { size = [0.4, 0.3] }
+light = { pos = [0, 1.6, 1.3], color = [1.0, 0.70, 0.34], power = 0.8, range = 6 }
+[[place]]
+sprite = "rpg_barrel"
+body = { size = [0.9, 0.5] }
+rows = '''
+21.7  7.4
+19.6  12.6
+'''
+[[place]]
+sprite = "rpg_oak"
+body = { size = [0.7, 0.45] }
+rows = '''
+3.2   14.4
+6.4   12.8
+25.2  13.2
+27.6  11.0
+2.0   3.0
+11.6  2.2
+23.4  2.6
+28.0  4.0
+'''
+[[place]]
+sprite = "rpg_bush"
+body = { size = [1.2, 0.4] }
+rows = '''
+4.6   9.6
+8.4   14.2
+22.6  11.6
+16.4  2.8
+'''
+
+# The edge of the world
+[[entity]]
+pos = [-0.5, 9]
+body = { size = [1, 20] }
+[[entity]]
+pos = [30.5, 9]
+body = { size = [1, 20] }
+[[entity]]
+pos = [15, -0.5]
+body = { size = [32, 1] }
+[[entity]]
+pos = [15, 18.5]
+body = { size = [32, 1] }

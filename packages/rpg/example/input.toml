@@ -1,0 +1,6 @@
+[[action]]
+name = "journal"
+label = "Bag and quests"
+group = "world"
+keys = ["Tab", "KeyJ"]
+pad = ["Select"]

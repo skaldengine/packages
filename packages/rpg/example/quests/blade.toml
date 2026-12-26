@@ -1,0 +1,28 @@
+title = "A blade by tonight"
+text = "The watch waits for a blade, and the hands of the smith shake."
+after = "It leans a little to the left. The watch says it suits them."
+main = true
+reward = "xp(12) give('coin', 10)"
+[[step]]
+id = "iron"
+text = "Take iron from the chest by the path"
+count = "count('iron')"
+of = 2
+mark = "chest"
+[[step]]
+id = "wood"
+text = "Buy wood at the stall"
+count = "count('wood')"
+of = 1
+mark = "stall"
+together = true             # at the same time as the step above
+[[step]]
+id = "forge"
+text = "Forge the blade at the anvil"
+done = "has('blade')"
+mark = "anvil"
+[[step]]
+id = "bring"
+text = "Bring the blade to the smith"
+done = "smith.paid"
+mark = "smith"
