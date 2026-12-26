@@ -32,6 +32,7 @@ verge = "cars_grass"
 rail = "cars_steel"
 concrete = "racing_concrete"
 tyres = "racing_tyres"
+tyres_b = "racing_tyres_white"
 fence = "cars_steel"
 [grid]
 slots = 8
