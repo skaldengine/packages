@@ -1,0 +1,14 @@
+format = 2
+name = "arena"
+version = "0.1.0"
+kind = "example"
+title = "Arena"
+about = "A shooter for two teams: alone with bots, over the network, or several people at one screen"
+licence = "Apache-2.0"
+authors = ["Skald"]
+tags = ["shooter", "network", "teams", "split screen", "3d"]
+home = "https://github.com/skaldengine/packages/tree/main/examples/arena"
+uses = ["network"]
+
+[needs]
+skald = "0.3"

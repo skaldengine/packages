@@ -1,0 +1,13 @@
+format = 2
+name = "metroidvania"
+version = "0.1.0"
+kind = "example"
+title = "Metroidvania"
+about = "2D, pixels: one connected cave to explore, with a sword, three abilities that open new ways, a map and a guardian"
+licence = "Apache-2.0"
+authors = ["Skald"]
+tags = ["2d", "pixels", "platformer", "map", "boss"]
+home = "https://github.com/skaldengine/packages/tree/main/examples/metroidvania"
+
+[needs]
+skald = "0.3"

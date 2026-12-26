@@ -1,0 +1,13 @@
+format = 2
+name = "platformer2d"
+version = "0.1.0"
+kind = "example"
+title = "Platformer 2D"
+about = "2D, painted: run, jump, swim and dash through a glowing forest, collect the lights and open the gate"
+licence = "Apache-2.0"
+authors = ["Skald"]
+tags = ["2d", "platformer", "jump", "swim"]
+home = "https://github.com/skaldengine/packages/tree/main/examples/platformer2d"
+
+[needs]
+skald = "0.3"

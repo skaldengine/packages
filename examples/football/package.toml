@@ -1,0 +1,14 @@
+format = 2
+name = "football"
+version = "0.1.0"
+kind = "example"
+title = "Football"
+about = "Three against three and two keepers in a cage: alone, up to four people at one screen, or over the network"
+licence = "Apache-2.0"
+authors = ["Skald"]
+tags = ["football", "network", "split screen", "3d"]
+home = "https://github.com/skaldengine/packages/tree/main/examples/football"
+uses = ["network"]
+
+[needs]
+skald = "0.3"

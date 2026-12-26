@@ -1,0 +1,13 @@
+format = 2
+name = "wildlife"
+version = "0.1.0"
+kind = "example"
+title = "Wildlife"
+about = "A meadow where hundreds of hares and their foxes live by themselves: keep both of them alive"
+licence = "Apache-2.0"
+authors = ["Skald"]
+tags = ["animals", "simulation", "nature", "3d"]
+home = "https://github.com/skaldengine/packages/tree/main/examples/wildlife"
+
+[needs]
+skald = "0.3"
