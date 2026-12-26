@@ -1,0 +1,13 @@
+format = 2
+name = "rpg"
+version = "0.1.0"
+title = "Quests, belongings and shops"
+about = "Quests, bag, chests, shops, crafting, levels, skills, journal, map, hints, all from text files"
+licence = "Apache-2.0"
+authors = ["Skald"]
+tags = ["rpg", "quests", "inventory", "shop", "crafting", "levels"]
+home = "https://github.com/skaldengine/packages/tree/main/packages/rpg"
+
+[needs]
+skald = "0.3"
+story = "0.1"

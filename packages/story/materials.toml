@@ -1,0 +1,41 @@
+[story_body]
+grain = true
+a = { set = "story_timber", size = 0.35 }
+[story_joint]
+grain = true
+a = { set = "story_timber", size = 0.25, tint = [0.32, 0.26, 0.22], rough = 0.8 }
+[story_cloak]
+a = { set = "story_cloth", size = 0.3, tint = [0.75, 0.10, 0.07] }
+cloth = true
+two_sided = true
+folds = 0.3
+[story_keeper_body]
+grain = true
+a = { set = "story_timber", size = 0.35, tint = [0.62, 0.55, 0.52] }
+[story_keeper_cloak]
+a = { set = "story_cloth", size = 0.3, tint = [0.24, 0.42, 0.36] }
+cloth = true
+two_sided = true
+folds = 0.3
+[story_block]
+a = { set = "story_floor", size = 2.8 }
+[story_floor]
+a = { set = "story_floor", size = 2.8 }
+[story_stone]
+a = { set = "story_stone", size = 1.6 }
+[story_timber]
+a = { set = "story_timber", size = 1.2 }
+grain = true
+[story_plaster]
+a = { set = "story_stone", size = 2.2, tint = [1.55, 1.38, 1.12] }
+[story_roof]
+a = { set = "story_timber", size = 0.9, tint = [0.62, 0.36, 0.30], rough = 0.9 }
+grain = true
+[story_window]
+a = { set = "", tint = [0.30, 0.22, 0.14], rough = 0.3 }
+emissive = [1.9, 1.05, 0.42]
+[story_iron]
+a = { set = "", tint = [0.05, 0.05, 0.055], rough = 0.5, metal = 1.0 }
+[story_glass]
+a = { set = "", tint = [0.75, 0.62, 0.42], rough = 0.25 }
+emissive = [2.4, 1.35, 0.5]

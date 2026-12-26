@@ -1,0 +1,10 @@
+# Who speaks. The name in square brackets is the name in the .talk files
+[Smith]
+name = "Smith"
+entity = "smith"
+color = [0.90, 0.68, 0.48, 1]
+[Hero]
+name = "You"
+entity = "hero"
+player = true
+color = [0.72, 0.82, 0.95, 1]

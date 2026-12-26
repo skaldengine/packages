@@ -1,0 +1,29 @@
+# Everything one can carry. All keys: skald docs quests
+[coin]
+name = "Coins"
+text = "Worn thin by other people's pockets."
+icon = "coin"
+kind = "purse"
+stack = 999
+[iron]
+name = "Iron"
+text = "Two of these make a blade. One makes a long nail."
+icon = "weight"
+kind = "supplies"
+stack = 20
+value = 5
+[wood]
+name = "Ash wood"
+text = "Straight and dry. It wants to be a handle."
+icon = "flag"
+kind = "supplies"
+stack = 20
+value = 2
+[blade]
+name = "Watchman's blade"
+text = "Your first one. It leans a little to the left."
+icon = "sword"
+kind = "gear"
+slot = "hand"
+stats = { power = 2 }
+value = 20

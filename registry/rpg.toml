@@ -1,0 +1,7 @@
+name = "rpg"
+owner = "skaldengine"
+
+[[version]]
+version = "0.1.0"
+sum = "h1:8d2e42dfe9e3458820bbd49905cd3fee62419506b0e49805374dd43740a8ac8c"
+source = "official"

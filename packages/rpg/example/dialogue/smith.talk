@@ -1,0 +1,39 @@
+// The smith. begin, has and take come from the package rpg, the format from the package story
+== start
+if done("blade"): -> after
+if quest("blade") == "active": -> waiting
+if seen("meet"): -> again
+-> meet
+
+== meet
+Smith: The watch wants a blade by tonight. Look at my hands.
+Hero: They shake.
+-> ask
+
+== again
+Smith: Still shaking.
+-> ask
+
+== ask
+* Since when? | Since when do they do that?
+    Smith: Forty years of hammering, and now they go on without me.
+    -> ask
++ Let me forge it.
+    Smith: Iron is in the chest by the path. Wood you get at the stall. Then strike, and don't think.
+    ~ begin("blade")
+    -> end
++ Not today.
+    -> end
+
+== waiting
+if has("blade"):
+    Smith: Give it here. It leans to the left. So does the captain.
+    ~ take("blade")
+    ~ smith.paid = true
+    -> end
+Smith: Iron from the chest, wood from the stall, then the anvil.
+-> end
+
+== after
+Smith: They asked who made it. I said a friend.
+-> end
