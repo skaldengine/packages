@@ -1,0 +1,49 @@
+# The same keeper in a scene of objects. The conversation is in dialogue/keeper.talk, in the package below example/.
+height = ""                 # flat ground at height 0
+
+[env]
+sun_angle = 155
+sun_height = 24
+sun_color = [1.0, 0.76, 0.54]
+sun_strength = 3
+moon = false
+sky = 0.8
+aurora = 0
+snow_cover = 0
+snowfall = 0
+
+[camera]
+pos = [-3, 1.9, 4.6]
+target = [0, 1.1, 0]
+fov = 46
+
+[[object]]
+name = "ground"
+model = "story_ground"
+pos = [0, -0.2, 0]
+
+[[object]]
+name = "house"
+model = "story_house_tall"
+pos = [1.2, 0, -5]
+glow = 1                    # the windows
+
+[[object]]
+name = "hero"
+character = "story_figure"
+pos = [0, 0, 2.6]
+
+[[object]]
+name = "keeper"
+character = "story_keeper"
+paint = { story_body = "story_keeper_body", story_cloak = "story_keeper_cloak" }
+rot = [180, 0, 0]
+story_talk = "keeper"       # the component: opens dialogue/keeper.talk
+
+[[object]]
+name = "lantern"
+model = "story_block"
+paint = { story_block = "story_glass" }
+pos = [-1.4, 2.3, -0.9]
+scale = [0.24, 0.34, 0.24]
+light = { color = [1.0, 0.62, 0.30], power = 0, radius = 0.12, range = 14 }

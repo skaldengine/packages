@@ -6,7 +6,7 @@ This page builds a first conversation and a first cutscene. You need a game with
 skald package add story
 ```
 
-To see first what comes out of it, open the example with `skald dev --scene story/demo`. It needs the files in `packages/story/example/`, so copy these into your game, or read on and write your own.
+To see first what comes out of it, open the example with `skald dev --scene story/demo`. `story/objects` is a smaller one, written with objects. Both need the files in `packages/story/example/`, so copy these into your game, or read on and write your own.
 
 ## 1. Who speaks
 
@@ -69,6 +69,18 @@ pos = [1.9, 0, 3.2]
 parts.story_talk = { talk = "mara" }
 ```
 
+In a scene of [objects](https://skaldengine.github.io/skald/docs/objects.html) it is a component:
+
+```toml
+[[object]]
+name = "mara"
+character = "wanderer"
+pos = [1.9, 0, 3.2]
+story_talk = "mara"
+```
+
+Both have the same keys:
+
 | Key | Default | |
 |---|---|---|
 | `talk` | required | The file in `dialogue/` without `.talk`. `"mara/ask"` begins at a part |
@@ -93,7 +105,7 @@ function draw()
 end
 ```
 
-Walk up to Mara: the word *Talk* appears with its key. The camera, the looks and the subtitles come by themselves. `skald check` finds names that do not exist, in every line of the conversation.
+Walk up to Mara: the word *Talk* appears with its key. The camera cuts to whoever speaks, over the shoulder of the listener, and the looks and the subtitles come by themselves. `skald check` finds names that do not exist, in every line of the conversation.
 
 ## 4. Something that stays true
 
@@ -158,6 +170,7 @@ on("door_opens", function() print("now") end)
 | | |
 |---|---|
 | `story.dialogue.start("mara")` | Begins a conversation, `"mara/ask"` at a part |
+| `story.dialogue.start("mara", { blend = 1.1 })` | The camera glides to the first shot in 1.1 seconds instead of cutting to it |
 | `story.dialogue.active` | One is running |
 | `story.dialogue.bark("guard/greet")` | A line in passing, without camera and answers |
 | `story.dialogue.next()`, `.choices()`, `.choose("I got")` | For a [bot](https://skaldengine.github.io/skald/docs/testing.html#bots) that plays the conversation |

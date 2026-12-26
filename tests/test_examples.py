@@ -37,6 +37,16 @@ class Examples(Case):
         self.assertEqual((found, self.calls), ([], []))
         self.says(lines, "not tried")
 
+    def test_a_version_that_says_it_works_is_played(self):
+        self.register()
+        source = 'source = "official"'
+        self.edit("registry/lamp.toml", source, source + '\nworks = ["0.4"]')
+        self.commit()
+        found, _ = self.played("0.4.2", "HEAD")
+        self.assertEqual((found, self.calls), ([], [("package", "check", "lamp")]))
+        self.played("0.5.0", "HEAD")
+        self.assertEqual(self.calls, [])
+
     def test_the_version_is_read_from_what_skald_says(self):
         self.assertEqual(number("skald 0.2.1"), "0.2.1")
         with self.assertRaisesRegex(Wrong, "does not say a version"):
