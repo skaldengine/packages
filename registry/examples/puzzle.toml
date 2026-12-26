@@ -1,0 +1,7 @@
+name = "puzzle"
+owner = "skaldengine"
+
+[[version]]
+version = "0.1.0"
+sum = "h1:34dc519332ef7ec3473882894ccd9be4ead5a48d8e263a7ecd889bb74035c5fa"
+source = "official"
