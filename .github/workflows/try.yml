@@ -50,4 +50,4 @@ jobs:
           path: engine
       - env:
           PYTHONUTF8: 1
-        run: python tools/windows.py engine/skald.exe
+        run: python tools/windows.py engine

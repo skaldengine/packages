@@ -10,7 +10,9 @@ import threading
 import time
 from pathlib import Path
 
-SKALD = Path(sys.argv[1]).resolve()
+if os.name != "nt" or len(sys.argv) != 2:
+    sys.exit("Usage, on Windows: python scripts/try_packages.py FOLDER_OF_THE_ENGINE")
+SKALD = Path(sys.argv[1]).resolve() / "skald.exe"
 READ, EXISTING = 0x80000000, 3
 SHARE_READ, SHARE_WRITE = 1, 2
 OLD = """format = 1
@@ -21,6 +23,7 @@ version = "0.1.0"
 from = "skald"
 sum = "h1:8fda1aef24fd375b21eb71f5a234e7063176d4d924d64dd5e498bdb054c10b0f"
 """
+NEW = "--untested"
 wrong = []
 
 
@@ -138,9 +141,9 @@ class Place:
 def there_and_back(p):
     p.new()
     before = p.texts()
-    p.works("package", "add", "platformer")
+    p.works("package", "add", "platformer", NEW)
     p.works("check")
-    p.works("package", "add", "effects")
+    p.works("package", "add", "effects", NEW)
     shelf = p.shelf()
     expect("both lie in the shared folder", len(shelf) == 2, shelf)
     say(f"         the longest path there has {p.longest()} characters")
@@ -155,9 +158,9 @@ def there_and_back(p):
 def updated(p):
     p.new()
     p.old()
-    p.works("package", "fetch")
+    p.works("package", "fetch", NEW)
     expect("the lock keeps 0.1.0", b'"0.1.0"' in p.texts()[1])
-    p.works("package", "update")
+    p.works("package", "update", NEW)
     expect("the lock has 0.1.1", b'"0.1.1"' in p.texts()[1])
     expect("both versions lie side by side", len(p.shelf()) == 2, p.shelf())
 
@@ -171,7 +174,8 @@ def owned(p):
     text = mine / "README.md"
     text.write_text("mine\n", "utf8")
     p.works("package", "list")
-    p.ask("package", "own", "effects", "--back", "--yes")
+    p.refuses("package", "own", "effects", "--back", "--yes", says="would lose your changes")
+    expect("the changed copy is still there", text.read_text("utf8") == "mine\n")
 
 
 def locked(p):
@@ -179,18 +183,18 @@ def locked(p):
     before = p.texts()
     say("--- another program has game.toml for itself")
     with Hold(p.game / "game.toml"):
-        p.refuses("package", "add", "platformer", says="game.toml")
+        p.refuses("package", "add", "platformer", NEW, says="game.toml cannot be read")
     expect("nothing was changed", p.texts() == before)
     say("--- another program reads game.toml and does not let it be replaced")
     with Hold(p.game / "game.toml", SHARE_READ):
-        p.refuses("package", "add", "platformer", says="game.toml")
+        p.refuses("package", "add", "platformer", NEW, says="Saved: nothing")
     expect("nothing was changed", p.texts() == before, p.texts())
     say("--- game.toml is write-protected")
     os.chmod(p.game / "game.toml", stat.S_IREAD)
-    p.refuses("package", "add", "platformer", says="game.toml")
+    p.refuses("package", "add", "platformer", NEW, says="game.toml")
     os.chmod(p.game / "game.toml", stat.S_IREAD | stat.S_IWRITE)
     expect("nothing was changed", p.texts() == before, p.texts())
-    p.works("package", "add", "platformer")
+    p.works("package", "add", "platformer", NEW)
     say("--- a program that has a file of the package open does not stop its removal from the game")
     (folder,) = p.shelf()
     used = p.store / folder / "package.toml"
@@ -206,13 +210,13 @@ def scanned(p):
     p.new()
     scanner = Scanner(p.store)
     scanner.start()
-    p.works("package", "add", "platformer")
-    p.works("package", "add", "effects")
+    p.works("package", "add", "platformer", NEW)
+    p.works("package", "add", "effects", NEW)
     seen = scanner.stop()
     expect("a virus scanner looked into new files", seen > 0)
     say(f"         {seen} files were held for a moment")
     expect("nothing is left over", p.leftovers() == [], p.leftovers())
-    p.works("package", "fetch")
+    p.works("package", "fetch", NEW)
 
 
 def edited(p):
@@ -225,7 +229,7 @@ def edited(p):
         time.sleep(0.1)
     try:
         expect("the editor is open", editor.poll() is None)
-        p.works("package", "add", "platformer")
+        p.works("package", "add", "platformer", NEW)
         time.sleep(3)
         p.works("package", "remove", "platformer")
         expect("the editor still runs", editor.poll() is None)
@@ -235,11 +239,11 @@ def edited(p):
 
 
 def at_once(p):
-    others = [Place(p.local, p.game.with_name(f"zugleich_{n}")) for n in range(3)]
+    others = [Place(p.local, p.game.with_name(f"together_{n}")) for n in range(3)]
     for o in others:
         o.new()
         o.old()
-    running = [(o, o.begin("package", "fetch")) for o in others]
+    running = [(o, o.begin("package", "fetch", NEW)) for o in others]
     for o, program in running:
         code, text = o.end(program)
         expect(f"{o.game.name} has its package", code == 0, text[-1500:])
@@ -249,15 +253,16 @@ def at_once(p):
 def padded(path, length):
     more = length - len(str(path)) - 1
     while more > 100:
-        path /= "ein sehr langer ordner ".ljust(80, "o")
+        path /= "a folder with a long name ".ljust(80, "o")
         more = length - len(str(path)) - 1
     return path / ("l" * max(more, 1))
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf8")
     base = Path(tempfile.mkdtemp(prefix="skald "))
-    plain = lambda name: Place(base / name / "Jürgen Groß" / "Local", base / name / "Meine Spiele äöü" / "Dorf")
-    long = Place(padded(base / "lang", 200), padded(base / "spiele", 225))
+    plain = lambda name: Place(base / name / "Jürgen Groß" / "Local", base / name / "My games äöü" / "Village")
+    long = Place(padded(base / "long", 200), padded(base / "games", 225))
     say(f"the program: {SKALD}\n{subprocess.run([SKALD, '--version'], capture_output=True, text=True).stdout}")
     trials = [
         ("add and remove, with spaces and umlauts", there_and_back, plain("a")),
