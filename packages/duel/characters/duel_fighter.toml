@@ -1,0 +1,7 @@
+model = "duel_figure"
+anims = "duel_fists"
+idle = "guard"
+radius = 0.30
+height = 1.8
+weight = 80
+print = [0, 0, 0]

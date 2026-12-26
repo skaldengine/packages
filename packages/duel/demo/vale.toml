@@ -1,0 +1,212 @@
+title = "Vale"
+about = "Slow and heavy. No bolt, but a shoulder that goes through a blow, and the longest arms"
+character = "duel_fighter"
+paint = { duel_cloak = "duel_cloak_blue", duel_body = "duel_body_dark" }
+scale = 1.05
+health = 1120
+order = 1
+[body]
+width = 0.68
+walk = 2.3
+back = 1.8
+[dash]
+steps = 19
+speed = 5.8
+
+[move.jab]
+title = "Jab"
+input = "light"
+startup = 6
+active = 2
+recovery = 9
+damage = 36
+on_hit = 4
+on_block = 0
+push = 0.3
+push_block = 0.36
+box = [0.15, 1.20, 1.00, 1.50]
+limb = [0.15, 1.20, 0.80, 1.48]
+cancel = ["straight", "special", "super"]
+clip = "jab"
+
+[move.straight]
+title = "Straight"
+input = "medium"
+startup = 9
+active = 3
+recovery = 15
+damage = 70
+on_hit = 3
+on_block = -4
+push = 0.5
+push_block = 0.6
+box = [0.15, 1.12, 1.18, 1.50]
+limb = [0.15, 1.12, 0.94, 1.46]
+step = [[1, 10, 1.3]]
+cancel = ["special", "super"]
+clip = "straight"
+
+[move.roundhouse]
+title = "Roundhouse"
+input = "heavy"
+startup = 15
+active = 4
+recovery = 22
+damage = 115
+on_block = -8
+push = 0.8
+push_block = 0.9
+box = [0.20, 1.05, 1.34, 1.66]
+limb = [0.10, 0.90, 1.05, 1.55]
+step = [[5, 15, 1.2]]
+launch = [2.6, 2.6]
+clip = "roundhouse"
+
+[move.low_jab]
+title = "Low jab"
+input = "2+light"
+startup = 6
+active = 2
+recovery = 9
+damage = 28
+on_hit = 4
+on_block = 0
+push = 0.28
+push_block = 0.32
+box = [0.15, 0.62, 0.92, 0.92]
+limb = [0.15, 0.62, 0.72, 0.90]
+cancel = ["low_kick", "special", "super"]
+clip = "low_jab"
+
+[move.low_kick]
+title = "Low kick"
+input = "2+medium"
+level = "low"
+startup = 8
+active = 3
+recovery = 14
+damage = 52
+on_hit = 2
+on_block = -4
+box = [0.15, 0.02, 1.16, 0.42]
+limb = [0.15, 0.02, 0.92, 0.40]
+cancel = ["special", "super"]
+clip = "low_kick"
+
+[move.sweep]
+title = "Sweep"
+input = "2+heavy"
+level = "low"
+startup = 12
+active = 3
+recovery = 26
+damage = 95
+on_block = -14
+box = [0.15, 0.0, 1.32, 0.36]
+limb = [0.10, 0.0, 1.05, 0.34]
+launch = [1.7, 2.4]
+hard = true
+clip = "sweep"
+
+[move.air_punch]
+title = "Flying punch"
+input = "light"
+from = "air"
+startup = 6
+active = 8
+recovery = 10
+damage = 48
+box = [0.10, 0.52, 0.88, 1.02]
+clip = "air_punch"
+
+[move.air_kick]
+title = "Flying kick"
+input = ["heavy", "medium"]
+from = "air"
+startup = 9
+active = 10
+recovery = 10
+damage = 88
+box = [0.05, 0.30, 1.05, 0.88]
+clip = "air_kick"
+
+[move.shoulder]
+title = "Shoulder"
+input = ["236+light", "236+medium", "236+heavy", "special"]
+kind = "special"
+startup = 16
+active = 5
+recovery = 22
+damage = 125
+chip = 18
+on_block = -8
+push_block = 0.9
+armour = 1
+box = [0.10, 0.70, 0.92, 1.50]
+step = [[6, 20, 5.2]]
+launch = [3.4, 2.8]
+wall = true
+cancel = ["super"]
+cancel_on = "hit"
+clip = "straight"
+shake = 0.5
+
+[move.rising]
+title = "Rising blow"
+input = ["623+light", "623+medium", "623+heavy", "2+special"]
+kind = "special"
+priority = 1
+startup = 6
+active = 8
+damage = 130
+chip = 18
+on_block = -30
+box = [0.05, 0.80, 0.86, 2.10]
+safe = [1, 7]
+safe_to = "strike"
+launch = [1.2, 4.0]
+clip = "uppercut"
+[move.rising.leap]
+at = 6
+up = 4.6
+side = 0.8
+land = 18
+
+[move.throw]
+title = "Hip throw"
+input = "throw"
+kind = "throw"
+startup = 5
+active = 2
+recovery = 24
+damage = 145
+box = [0.10, 0.50, 1.02, 1.50]
+clip = "grab"
+[move.throw.grab]
+steps = 40
+at = 22
+gap = 0.7
+clip = "hurl"
+launch = [2.8, 3.4]
+
+[move.rush]
+title = "Avalanche"
+input = ["236236+heavy", "heavy+special"]
+kind = "super"
+priority = 2
+cost = 100
+startup = 10
+active = 3
+hits = 3
+gap = 7
+recovery = 30
+damage = 75
+chip = 15
+least = 0.4
+on_hit = 6
+on_block = -18
+push = 0.25
+box = [0.10, 0.85, 1.28, 1.66]
+step = [[1, 34, 1.7]]
+safe = [1, 11]
+clip = "rush"

@@ -1,0 +1,18 @@
+title = "Demo"
+rounds = 2
+time = 45
+
+[sounds]
+hit = "duel_hit"
+heavy = "duel_heavy"
+block = "duel_block"
+whiff = "duel_whiff"
+throw = "duel_throw"
+part = "duel_block"
+jump = "duel_jump"
+land = "duel_land"
+shot = "duel_shot"
+super = "duel_super"
+ko = "duel_ko"
+round = "duel_round"
+win = "duel_win"

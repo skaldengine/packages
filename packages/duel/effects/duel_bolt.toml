@@ -1,0 +1,44 @@
+# A ball of blue fire in flight, with a short tail and sparks that fall off behind it
+# Goes on until the thing it follows is gone
+range = 120
+[[emitter]]
+name = "core"
+look = "glow"
+rate = 60
+life = [0.08, 0.14]
+size = [0.15, 0.2]
+color = [5, 14, 26, 1]
+fade = [0.2, 0.5]
+stretch = 0
+follow = 1
+always = true
+[[emitter]]
+name = "tail"
+look = "glow"
+rate = 12
+life = [0.25, 0.4]
+size = [0.05, 0.08]
+color = [3, 9, 20, 0.8]
+fade = [0.1, 0.4]
+stretch = 0
+follow = 1
+trail = 0.18
+trail_width = 0.9
+always = true
+[[emitter]]
+name = "sparks"
+look = "glow"
+per_metre = 14
+area = [0.08, 0.08, 0.08]
+spread = 0.7
+life = [0.2, 0.55]
+size = [0.004, 0.011]
+color = [6, 14, 24, 1]
+fade = [0.05, 0.6]
+gravity = 2
+drag = 1.4
+[light]
+color = [0.35, 0.65, 1.0]
+power = 26
+range = 7
+flicker = 0.2

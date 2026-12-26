@@ -1,0 +1,7 @@
+# Made by 'skald sound new', which replaces the files in sounds/ when you repeat it. Delete these lines to stop that.
+# skald sound new duel_heavy --like punch --seed 1 --hard 0.9 --size 1.7 --versions 2
+[sound.duel_heavy]
+volume = -4
+size = 1
+vary = 1.5
+vary_pitch = 0.04
