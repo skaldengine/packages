@@ -9,4 +9,4 @@ tags = ["story", "dialogue", "cutscene", "subtitles", "camera"]
 home = "https://github.com/skaldengine/packages/tree/main/packages/story"
 
 [needs]
-skald = "0.2"
+skald = "0.3"

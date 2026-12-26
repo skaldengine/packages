@@ -6,7 +6,7 @@ This page builds a first conversation and a first cutscene. You need a game with
 skald package add story
 ```
 
-To see first what comes out of it, open the example with `skald dev --scene story/demo`. It needs the files in `packages/story/example/`, so copy these into your game, or read on and write your own.
+To see first what comes out of it, open the example with `skald dev --scene story/demo`. `story/objects` is a smaller one, written with objects. Both need the files in `packages/story/example/`, so copy these into your game, or read on and write your own.
 
 ## 1. Who speaks
 
@@ -68,6 +68,18 @@ character = "wanderer"
 pos = [1.9, 0, 3.2]
 parts.story_talk = { talk = "mara" }
 ```
+
+In a scene of [objects](https://skaldengine.github.io/skald/docs/objects.html) it is a component:
+
+```toml
+[[object]]
+name = "mara"
+character = "wanderer"
+pos = [1.9, 0, 3.2]
+story_talk = "mara"
+```
+
+Both have the same keys:
 
 | Key | Default | |
 |---|---|---|
