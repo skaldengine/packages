@@ -25,7 +25,7 @@ Then open a pull request. It also lets Skald check every package alone and the b
 
 ## The Skald that tries the packages
 
-`tools/engine.txt` names one commit of [skald](https://github.com/skaldengine/skald). `tools/engine.sh` builds it into `engine/`, on GitHub it is kept for the next run. The first run with a new commit takes about a quarter of an hour, the others a minute or two. `tools/examples.py` then calls `skald package check` for every package: files, scripts, scenes, and the bots, without a graphics card. A package that needs another Skald is left out, unless this version of it is new.
+`tools/engine.txt` names one commit of [skald](https://github.com/skaldengine/skald). `tools/engine.sh` builds it into `engine/`, on GitHub it is kept for the next run. The first run with a new commit takes about a quarter of an hour, the others a minute or two. `tools/examples.py` then calls `skald package check` for every package: files, scripts, scenes, and the bots, without a graphics card. A package that needs another Skald, and whose entry in `registry/` does not name this one under `works`, is left out, unless this version of it is new.
 
 To raise it, write the commit from `main` of Skald into the file and open a pull request. If a package breaks with it, repair the package in the same one.
 
@@ -67,7 +67,6 @@ The forms of the files belong to the engine, `crates/skald-packages/src/{manifes
 
 ## What is missing
 
-- The test package needs Skald 0.3 and is left out until there is one.
 - Nobody looks at the pictures: the examples run without a graphics card.
 - Packages of others (`source = "https://…"`) and examples (`kind = "example"`) are refused or not known.
 - Nobody fills in `works` by itself.
