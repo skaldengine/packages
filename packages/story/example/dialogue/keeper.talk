@@ -3,8 +3,8 @@
 if lantern.lit: -> after
 if seen("ask"): -> again
 Keeper: Mind the step. There is one, somewhere.
-Traveller: Why is it so dark here?
-Keeper (sad): The lantern went out at noon, and I am too short for it. #look:lantern
+Traveller: Why is the lantern out?
+Keeper (sad): It went out at noon, and I am too short for it. #look:lantern
 -> ask
 
 == again

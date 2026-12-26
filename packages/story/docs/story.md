@@ -93,7 +93,7 @@ function draw()
 end
 ```
 
-Walk up to Mara: the word *Talk* appears with its key. The camera, the looks and the subtitles come by themselves. `skald check` finds names that do not exist, in every line of the conversation.
+Walk up to Mara: the word *Talk* appears with its key. The camera cuts to whoever speaks, over the shoulder of the listener, and the looks and the subtitles come by themselves. `skald check` finds names that do not exist, in every line of the conversation.
 
 ## 4. Something that stays true
 
@@ -158,6 +158,7 @@ on("door_opens", function() print("now") end)
 | | |
 |---|---|
 | `story.dialogue.start("mara")` | Begins a conversation, `"mara/ask"` at a part |
+| `story.dialogue.start("mara", { blend = 1.1 })` | The camera glides to the first shot in 1.1 seconds instead of cutting to it |
 | `story.dialogue.active` | One is running |
 | `story.dialogue.bark("guard/greet")` | A line in passing, without camera and answers |
 | `story.dialogue.next()`, `.choices()`, `.choose("I got")` | For a [bot](https://skaldengine.github.io/skald/docs/testing.html#bots) that plays the conversation |
