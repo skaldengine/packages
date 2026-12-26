@@ -12,7 +12,7 @@ lens = 50
 [[shot]]
 name = "square"
 time = 3.6
-rig = { kind = "crane", at = "lantern", off = [0, -0.8, 0], dist = [4, 8], height = [0.2, 2.4], yaw = [196, 172] }
+rig = { kind = "crane", at = "lantern", off = [0, -0.8, 0], dist = [4, 8], height = [0.2, 2.4], yaw = [224, 172] }
 lens = 30
 
 [[track]]
