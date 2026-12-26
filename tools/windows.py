@@ -139,6 +139,7 @@ def there_and_back(p):
     p.new()
     before = p.texts()
     p.works("package", "add", "platformer")
+    p.works("check")
     p.works("package", "add", "effects")
     shelf = p.shelf()
     expect("both lie in the shared folder", len(shelf) == 2, shelf)
@@ -234,7 +235,7 @@ def edited(p):
 
 
 def at_once(p):
-    others = [Place(p.local, p.game.with_name(f"zugleich {n}")) for n in range(3)]
+    others = [Place(p.local, p.game.with_name(f"zugleich_{n}")) for n in range(3)]
     for o in others:
         o.new()
         o.old()
