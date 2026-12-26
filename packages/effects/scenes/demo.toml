@@ -19,16 +19,14 @@ snow_cover = 0
 snowfall = 0
 
 [camera]
-pos = [0, 1.9, 6.4]
-target = [0, 1.0, 0]
+pos = [0.2, 1.7, 4.9]
+target = [0.2, 1.05, 0]
 fov = 50
 
 [[entity]]
 name = "ground"
-model = "effects_block"
-paint = { effects_block = "effects_floor" }
+model = "effects_floor"
 pos = [0, -0.2, -6]
-scale = [60, 0.2, 40]
 [[entity]]
 name = "figure"
 character = "effects_figure"

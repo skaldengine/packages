@@ -1,0 +1,12 @@
+format = 2
+name = "platformer"
+version = "0.1.0"
+title = "A hero for 2D platform games"
+about = "Runs, jumps, slides down walls, dashes and swims in a 2D scene, with every number open to change"
+licence = "Apache-2.0"
+authors = ["Skald"]
+tags = ["2d", "platformer", "movement", "jump"]
+home = "https://github.com/skaldengine/packages/tree/main/packages/platformer"
+
+[needs]
+skald = "0.2"
