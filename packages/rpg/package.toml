@@ -9,5 +9,5 @@ tags = ["rpg", "quests", "inventory", "shop", "crafting", "levels"]
 home = "https://github.com/skaldengine/packages/tree/main/packages/rpg"
 
 [needs]
-skald = "0.2"
+skald = "0.3"
 story = "0.1"
