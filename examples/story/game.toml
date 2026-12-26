@@ -1,0 +1,5 @@
+title = "Story"
+start = "start"             # scenes/start.toml
+[save]
+slots = 6
+autos = 2
