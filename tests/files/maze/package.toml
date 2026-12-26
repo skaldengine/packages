@@ -1,0 +1,10 @@
+format = 2
+name = "maze"
+version = "0.1.0"
+kind = "example"
+title = "The Maze"
+about = "Walls and one way out"
+licence = "MIT"
+
+[needs]
+skald = "0.3"

@@ -1,4 +1,4 @@
-# Notes for working on the packages
+# Notes for working on the packages and examples
 
 Everything here is public. English names and texts, no comments in new code, no file over 300 lines, no line over 120 characters.
 
@@ -23,13 +23,30 @@ Then open a pull request. It also lets Skald check every package alone and the b
 - A version also works with a newer Skald: write `works = ["0.3", "0.4"]` below its `source`. This is allowed later too, it changes no file of the package.
 - Names have `a-z 0-9 _`, are never given out twice and are none of those Windows keeps for itself, such as `con`, and not `skald`, `engine` or `game`.
 
+## Examples
+
+An example is a whole small game in `examples/<name>/`, fetched with `skald new mygame --example <name>`. It is released like a package, only with `--kind example`:
+
+```sh
+python tools/register.py puzzle --kind example   # writes into registry/examples/puzzle.toml
+skald new try_puzzle --example ./examples/puzzle # a copy in games/, as others get it
+```
+
+- Besides the files of a package it has `game.toml` with a `title`, `picture.jpg` with 480 × 270 pixels, and a bot in `bots/` that plays the game to its end. `README.md` begins with `# ` and the title.
+- `package.toml` says `kind = "example"`, and `[needs]` names only `skald`. Its packages are in `game.toml`, with versions that are in `registry/`.
+- `engine` and `id` are not in `game.toml`, each copy gets its own.
+- All models, pictures and sounds are finished files. `skald model`, `skald material` and `skald sound` make them, and so does `skald new` for what it knows.
+- An example may be called like a package. The two have lists, folders in `registry/` and releases of their own: `racing-0.1.0` is the package, `example-racing-0.1.0` the example.
+
 ## The Skald that tries the packages
 
-`tools/engine.txt` names one commit of [skald](https://github.com/skaldengine/skald). `tools/engine.sh` builds it into `engine/`, on GitHub it is kept for the next run. The first run with a new commit takes about a quarter of an hour, the others a minute or two. `tools/examples.py` then calls `skald package check` for every package: files, scripts, scenes, and the bots, without a graphics card. A package that needs another Skald, and whose entry in `registry/` does not name this one under `works`, is left out, unless this version of it is new.
+`tools/engine.txt` names one commit of [skald](https://github.com/skaldengine/skald). `tools/engine.sh` builds it into `engine/`, on GitHub it is kept for the next run. The first run with a new commit takes about a quarter of an hour, the others a minute or two. `tools/examples.py` then calls `skald package check` for every package: files, scripts, scenes, and the bots, without a graphics card. From every example it makes a new game in `games/`, and calls `skald check` and `skald test` there. A package that needs another Skald, and whose entry in `registry/` does not name this one under `works`, is left out, unless this version of it is new.
 
 To raise it, write the commit from `main` of Skald into the file and open a pull request. If a package breaks with it, repair the package in the same one.
 
 On your own computer it takes a Skald of that age: `skald package check lamp` in this folder. The empty `skald.toml` makes it a folder that Skald knows, with the packages in `packages/`.
+
+The workflow `Full` of Skald plays all examples of this repository with every new state of the engine: `python tools/examples.py --examples --skald <program>`. If a branch of Skald changes something that an example has to follow, give the branch here the same name without `ci-` or `full-`, then `Full` takes the examples from it: `ci-new-doors` there, `new-doors` here.
 
 ## A merge publishes for good
 
@@ -53,7 +70,9 @@ Who may merge what adds a version:
 | `forms.py` | `package.toml` and `registry/*.toml` |
 | `repository.py` | Folders and history of this repository |
 | `check.py` | All rules of a pull request |
-| `examples.py`, `engine.sh` | Lets Skald check the packages and play their examples |
+| `examples.py`, `engine.sh` | Lets Skald check the packages, make a game from every example, and play all of them |
+| `game.py` | What an example has besides the files of a package |
+| `shelf.py` | Where packages and examples have their files, versions, lists and releases |
 | `register.py` | Writes a version into the registry, until `skald package publish` does it |
 | `releases.py` | GitHub, through `gh` |
 | `luau.py` | Reads scripts as Luau does, to find out whether they use the network |
@@ -68,7 +87,7 @@ The forms of the files belong to the engine, `crates/skald-packages/src/{manifes
 ## What is missing
 
 - Nobody looks at the pictures: the examples run without a graphics card.
-- Packages of others (`source = "https://…"`) and examples (`kind = "example"`) are refused or not known.
+- Packages of others (`source = "https://…"`) are refused.
 - Nobody fills in `works` by itself.
 - Whether a package uses the network is read from its scripts and from the texts in `.toml` and `.talk` files. A name that is put together while the game runs (`"skald/" .. "net"`) is not found, and neither is a module of the engine that uses the network itself, such as `skald/match`.
 

@@ -11,10 +11,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 from register import register
-from releases import Releases, address
+from releases import Releases
 from repository import Repository
+from shelf import EXAMPLES, address
 
-EXAMPLE = ROOT / "tests/files/lamp"
+LAMP = ROOT / "tests/files/lamp"
+MAZE = ROOT / "tests/files/maze"
 
 
 class Case(unittest.TestCase):
@@ -22,7 +24,7 @@ class Case(unittest.TestCase):
         there = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(there.cleanup)
         self.root = Path(there.name)
-        shutil.copytree(EXAMPLE, self.root / "packages/lamp")
+        shutil.copytree(LAMP, self.root / "packages/lamp")
         shutil.copytree(ROOT / "site", self.root / "site")
         (self.root / ".gitattributes").write_bytes(b"* -text\n")
         self.repository = Repository(self.root)
@@ -52,6 +54,10 @@ class Case(unittest.TestCase):
 
     def register(self, name="lamp"):
         return register(self.repository, name)
+
+    def bring_maze(self):
+        shutil.copytree(MAZE, self.root / "examples/maze")
+        self.examples = self.repository.on(EXAMPLES)
 
     def says(self, found, part):
         self.assertTrue(any(part in f for f in found), f"{part!r} is not in {found}")
@@ -84,8 +90,7 @@ class Website:
         elif step == "edit":
             assert self.releases[t]["draft"] and "--draft=false" in args
             self.releases[t]["draft"] = False
-            name, _, version = t.rpartition("-")
-            self.stored[address(name, version)] = self.releases[t]["data"]
+            self.stored[address(t)] = self.releases[t]["data"]
         return ""
 
     def shown(self, t, r):

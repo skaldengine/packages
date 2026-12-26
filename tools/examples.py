@@ -1,20 +1,24 @@
 import argparse
+import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
+from pathlib import Path
 
 import forms
 from content import Wrong
 from repository import ROOT, Repository
+from shelf import EXAMPLES, PACKAGES, SHELVES
 
 SKALD = ROOT / "engine/skald"
 LONGEST = 900
 
 
-def skald(root, *args):
+def skald(program, root, *args):
     try:
         done = subprocess.run(
-            [str(SKALD), *args], cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=LONGEST
+            [str(program), *args], cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=LONGEST
         )
     except subprocess.TimeoutExpired:
         return False, f"it was not done after {LONGEST} seconds"
@@ -29,11 +33,12 @@ def number(said):
 
 
 def suits(repository, version, base):
+    kind = repository.shelf.kind
     before = repository.records_at(base) if base else {}
     records = repository.records()
     chosen, lines, found = [], [], []
-    for name in repository.packages():
-        m = forms.manifest(repository.files(name).get("package.toml", b"").decode("utf-8", "replace"))
+    for name in repository.names():
+        m = forms.manifest(repository.files(name).get("package.toml", b"").decode("utf-8", "replace"), kind)
         wish = m["needs"]["skald"]
         entry = records[name].get(m["version"]) if name in records else None
         works = entry.works if entry else []
@@ -49,10 +54,33 @@ def suits(repository, version, base):
     return chosen, lines, found
 
 
-def play(repository, version, base=None, run=skald):
-    chosen, lines, found = suits(repository, version, base)
+def package(root, name, run):
+    return run(root, "package", "check", name)
+
+
+def example(root, name, run):
+    said, game = [], root / "games" / f"try_{name}"
+    shutil.rmtree(game, ignore_errors=True)
+    for step in [["new", game.name, "--example", f"./examples/{name}"], ["check"], ["test"]]:
+        where = [] if step[0] == "new" else ["--game", game.name]
+        good, words = run(root, *where, *step)
+        said.append(f"{' '.join(step)}\n{words}")
+        if not good:
+            return False, "\n".join(said)
+    shutil.rmtree(game, ignore_errors=True)
+    return True, "\n".join(said)
+
+
+def play(repository, version, base, run):
+    done = [play_shelf(repository.on(shelf), version, base, run) for shelf in SHELVES]
+    return [f for found, _ in done for f in found], [line for _, lines in done for line in lines]
+
+
+def play_shelf(repository, version, base, run, every=False):
+    chosen, lines, found = (repository.names(), [], []) if every else suits(repository, version, base)
+    way = package if repository.shelf is PACKAGES else example
     with ThreadPoolExecutor(2) as pool:
-        done = list(pool.map(lambda name: run(repository.root, "package", "check", name), chosen))
+        done = list(pool.map(lambda name: way(repository.root, name, run), chosen))
     for name, (good, said) in zip(chosen, done):
         lines.append(f"{name}\n{said}\n")
         if not good:
@@ -61,14 +89,20 @@ def play(repository, version, base=None, run=skald):
 
 
 def main():
-    options = argparse.ArgumentParser(description="Check every package with Skald and let its bots play its example")
+    options = argparse.ArgumentParser(description="Check all packages and examples with Skald and let their bots play")
     options.add_argument("--base", help="commit to compare with: a version that is new since then has to be tried")
+    options.add_argument("--skald", type=Path, default=SKALD, help="the program")
+    options.add_argument("--examples", action="store_true", help="only the examples, whatever Skald they need")
     chosen = options.parse_args()
+    run = partial(skald, chosen.skald.resolve())
     try:
-        good, said = skald(ROOT, "--version")
+        good, said = run(ROOT, "--version")
         if not good:
             raise Wrong(said)
-        found, lines = play(Repository(), number(said), chosen.base)
+        if chosen.examples:
+            found, lines = play_shelf(Repository(shelf=EXAMPLES), number(said), None, run, every=True)
+        else:
+            found, lines = play(Repository(), number(said), chosen.base, run)
     except (Wrong, OSError) as e:
         found, lines = [str(e)], []
     print("\n".join(lines))

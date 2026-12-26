@@ -6,8 +6,8 @@ import urllib.request
 from dataclasses import dataclass
 
 from content import LARGEST, Wrong
+from shelf import REPOSITORY, address
 
-REPOSITORY = "skaldengine/packages"
 TRIES = 4
 
 
@@ -18,14 +18,6 @@ class Published:
     immutable: bool
     size: int | None
     digest: str | None
-
-
-def tag(name, version):
-    return f"{name}-{version}"
-
-
-def address(name, version):
-    return f"https://github.com/{REPOSITORY}/releases/download/{tag(name, version)}/{tag(name, version)}.zip"
 
 
 def run(*args):
@@ -62,17 +54,15 @@ class Releases:
         immutable = bool(r.get("immutable"))
         return Published(r["tag_name"], r["draft"], immutable, asset.get("size"), asset.get("digest"))
 
-    def archive(self, name, version, release):
+    def archive(self, release):
         if not release.immutable:
             raise Wrong(f"the release {release.tag} can be changed, switch on immutable releases in the settings")
         if release.size is None:
             raise Wrong(f"the release {release.tag} has no {release.tag}.zip")
-        return self.load(address(name, version))
+        return self.load(address(release.tag))
 
-    def publish(self, name, version, file, notes, commit, draft):
-        t = tag(name, version)
+    def publish(self, t, title, file, notes, commit, draft):
         if not draft:
-            title = f"{name} {version}"
             target = ["--repo", REPOSITORY, "--target", commit]
             self.gh("release", "create", t, "--draft", "--title", title, "--notes", notes, *target)
         self.gh("release", "upload", t, str(file), "--clobber", "--repo", REPOSITORY)

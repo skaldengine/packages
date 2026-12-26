@@ -1,10 +1,12 @@
 # Packages for Skald
 
-A package is a folder with things that several games can use: scripts, models, effects, whole scenes. This repository holds the packages of the game engine [Skald](https://github.com/skaldengine/skald), and it builds the [list](https://skaldengine.github.io/packages/v1/index.json) that Skald installs them from.
+A package is a folder with things that several games can use: scripts, models, effects, whole scenes. An example is a small game to begin with. This repository holds the packages and the examples of the game engine [Skald](https://github.com/skaldengine/skald), and it builds the [list](https://skaldengine.github.io/packages/v1/index.json) that Skald installs them from.
 
 ```sh
 skald package search jump        # what there is for that
 skald package add effects       # into the game whose folder you are in
+skald new --list                # the examples
+skald new mygame --example puzzle
 ```
 
 This works with the [nightly](https://github.com/skaldengine/skald/releases/tag/nightly) of Skald and from Skald 0.3 on. Skald 0.2.x does not know the list. More is in the [documentation of Skald](https://skaldengine.github.io/skald/docs/packages.html).
@@ -20,7 +22,8 @@ A published version never changes. A broken one is marked as withdrawn, and game
 | Folder | |
 |---|---|
 | `packages/<name>/` | The files of a package |
-| `registry/<name>.toml` | Its versions, their checksums and the versions of Skald they were tried with |
+| `examples/<name>/` | The files of an example: a whole game |
+| `registry/<name>.toml`, `registry/examples/<name>.toml` | Its versions, their checksums and the versions of Skald they were tried with |
 | `tools/`, `tests/` | Checking, releasing, building the list. Python 3.11 or newer, nothing to install |
 
 [AGENTS.md](AGENTS.md) says how to change or release a package, [docs/sum.md](docs/sum.md) how the checksum is made.
