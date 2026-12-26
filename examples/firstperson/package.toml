@@ -1,0 +1,13 @@
+format = 2
+name = "firstperson"
+version = "0.1.0"
+kind = "example"
+title = "First person"
+about = "Through your own eyes: switches, doors, sliding, running along walls, against the clock"
+licence = "Apache-2.0"
+authors = ["Skald"]
+tags = ["first person", "parkour", "3d"]
+home = "https://github.com/skaldengine/packages/tree/main/examples/firstperson"
+
+[needs]
+skald = "0.3"

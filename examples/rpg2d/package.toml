@@ -1,0 +1,13 @@
+format = 2
+name = "rpg2d"
+version = "0.1.0"
+kind = "example"
+title = "Role-playing game 2D"
+about = "2D, pixels, seen from above: a village without light and the vault below it, with talks, quests, a shop and a boss"
+licence = "Apache-2.0"
+authors = ["Skald"]
+tags = ["2d", "pixels", "role-playing", "quests", "shop"]
+home = "https://github.com/skaldengine/packages/tree/main/examples/rpg2d"
+
+[needs]
+skald = "0.3"

@@ -7,7 +7,7 @@ import zlib
 from pathlib import Path
 
 ENDINGS = set(
-    "toml luau slang md txt json csv talk glb skraw png jpg webp ktx2 ies wav ogg flac ttf otf".split()
+    "toml luau slang md txt json csv talk glb skraw png jpg webp ktx2 ies wav ogg flac ttf otf hgt".split()
 )
 BARE = {"LICENSE"}
 DEVICES = re.compile(r"(con|prn|aux|nul|com[0-9]|lpt[0-9])(\..*)?", re.IGNORECASE)
