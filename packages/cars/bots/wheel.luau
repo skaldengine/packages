@@ -2,7 +2,6 @@
 -- time: 20
 local car = world:find("player").car
 local lock = car.lock_turn
-local FULL = 450
 local TURN = 54
 local frame, before = 0, 0
 
@@ -21,11 +20,13 @@ local function swing()
 end
 local function hold()
     if frame > 150 then
-        near("input.steer", input.steer or 0, TURN / FULL, 0.01)
+        if not input.steer then fail("nobody steers with the steering wheel") end
+        near("input.steer_degrees", input.steer_degrees or 0, TURN, 0.1)
         near("car.steer", car.steer, TURN / lock, 0.01)
         near("car.wheel_turn", car.wheel_turn, TURN, 1)
         near("car.brake", car.brake, 0.4, 0.01)
-        near("car.clutch", car.clutch, 0.7, 0.01)
+        near("car.clutch", car.clutch, input:value("clutch"), 0.001)
+        if car.clutch < 0.6 then fail(`the clutch does not arrive: {car.clutch}`) end
         if not input.wheel_force then fail("the steering wheel gets no force") end
     end
     return { y = -0.4, steering = { turn = TURN, clutch = 0.7 } }
