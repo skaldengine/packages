@@ -1,0 +1,4 @@
+[[action]]
+name = "clutch"
+label = "Clutch"
+analog = true
