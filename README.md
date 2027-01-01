@@ -9,7 +9,7 @@ skald new --list                # the examples
 skald new mygame --example puzzle
 ```
 
-This works with the [nightly](https://github.com/skaldengine/skald/releases/tag/nightly) of Skald and from Skald 0.3 on. Skald 0.2.x does not know the list. More is in the [documentation of Skald](https://skaldengine.github.io/skald/docs/packages.html).
+This works with the [nightly](https://github.com/skaldengine/skald/releases/tag/nightly) of Skald and from Skald 0.3 on. Skald 0.2.x does not know the list. More is in the [documentation of Skald](https://skaldengine.dev/docs/packages.html).
 
 ## How a package gets into the list
 
