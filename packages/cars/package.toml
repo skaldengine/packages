@@ -1,6 +1,6 @@
 format = 2
 name = "cars"
-version = "0.1.0"
+version = "0.1.1"
 title = "Cars"
 about = "Drive cars, karts and trucks: pedals and steering, cameras, instruments, a mirror, driving aids, several people at one screen"
 licence = "Apache-2.0"
@@ -10,4 +10,4 @@ home = "https://github.com/skaldengine/packages/tree/main/packages/cars"
 native = ["cars"]
 
 [needs]
-skald = "0.3"
+skald = "0.3.20"

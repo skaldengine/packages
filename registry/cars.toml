@@ -2,6 +2,11 @@ name = "cars"
 owner = "skaldengine"
 
 [[version]]
+version = "0.1.1"
+sum = "h1:8f4876f20104bb6ef3bda61f4535c62c80a348c73a627c8c3945e377af95f1c5"
+source = "official"
+
+[[version]]
 version = "0.1.0"
 sum = "h1:43096522cbad87f3cdb49d736af15611ab820bc4cfa115b1a0f967edce470ec5"
 source = "official"

@@ -36,13 +36,15 @@ end
 local function pedals(own, car, dt)
     local function pull(name) return if has(name) then own:value(name) else 0 end
     local function pressed(name) return has(name) and own:pressed(name) end
-    local steer = own.x
-    if has("steer_left") then steer += pull("steer_right") - pull("steer_left") end
-    steer = clamp(steer, -1, 1)
+    local by = if has("steer_left") then pull("steer_right") - pull("steer_left") else 0
+    local steer = clamp(own.x + by, -1, 1)
+    local wheel = if by == 0 then own.steer else nil
     local gas, brake = pull("throttle"), pull("brake")
     if not has("throttle") then gas = math.max(own.y, 0) end
     if not has("brake") then brake = math.max(-own.y, 0) end
-    if own.pad then
+    if wheel then
+        car.steer, car.throttle, car.brake = wheel, gas, brake
+    elseif own.pad then
         local a = math.max(math.abs(steer) - D.dead, 0) / (1 - D.dead)
         local want = math.sign(steer) * a ^ D.curve
         car.steer = damp(car.steer, want, 22, dt)
@@ -54,6 +56,7 @@ local function pedals(own, car, dt)
         car.brake = ease(car.brake, brake, 4.5, 9, dt)
     end
     car.handbrake = if has("handbrake") then pull("handbrake") elseif own:down("jump") then 1 else 0
+    if has("clutch") then car.clutch = pull("clutch") end
     if pressed("shift_up") then car:shift(1) end
     if pressed("shift_down") then car:shift(-1) end
     if pressed("reset") and not car.held then car:reset() end

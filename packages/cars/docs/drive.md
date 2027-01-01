@@ -1,6 +1,6 @@
 # Driving
 
-How somebody at the keys, a stick or triggers drives a [car](https://skaldengine.github.io/skald/docs/cars.html): pedals and steering, cameras, instruments, a mirror, driving aids. What the car is and how it drives stands in `cars/<name>.toml` and belongs to Skald, and so do [tracks](https://skaldengine.github.io/skald/docs/racing.html) and [traffic](https://skaldengine.github.io/skald/docs/traffic.html); this package switches them on.
+How somebody at the keys, a stick, triggers or a steering wheel drives a [car](https://skaldengine.github.io/skald/docs/cars.html): pedals and steering, cameras, instruments, a mirror, driving aids. What the car is and how it drives stands in `cars/<name>.toml` and belongs to Skald, and so do [tracks](https://skaldengine.github.io/skald/docs/racing.html) and [traffic](https://skaldengine.github.io/skald/docs/traffic.html); this package switches them on.
 
 ```lua
 local drive = require("@cars")
@@ -46,11 +46,30 @@ keys = ["KeyR"]
 pad = ["East"]
 ```
 
+## Steering wheel
+
+`drive.input` and `drive.pedals` pass the value of a [steering wheel](https://skaldengine.github.io/skald/docs/settings.html#steering-wheels) on as it is, without the smoothing and the curve of keys and sticks. The front wheels therefore follow the hands at once, and the wheel gets [the force of the car](https://skaldengine.github.io/skald/docs/cars.html#a-steering-wheel-that-pushes-back). Nobody has tried this on a real steering wheel yet, only a bot holds one.
+
+The pedals belong to the actions `throttle`, `brake`, `clutch` and `handbrake` by their names. Without `throttle` and `brake` in `input.toml` they do nothing. Each needs `analog = true`, otherwise a pedal is only on or off:
+
+```toml
+[[action]]
+name = "throttle"
+label = "Throttle"
+keys = ["KeyW", "ArrowUp"]
+pad = ["RightTrigger2"]
+analog = true
+[[action]]
+name = "clutch"
+label = "Clutch"
+analog = true
+```
+
 ## Functions
 
 | Function | |
 |---|---|
-| `drive.input(car, dt)` | Reads the actions `throttle`, `brake`, `steer_left`, `steer_right`, `handbrake`, `shift_up`, `shift_down`, `camera` and `reset` if `input.toml` has them, otherwise the movement stick and `jump`. Keys are smoothed, sticks get a curve. |
+| `drive.input(car, dt)` | Reads the actions `throttle`, `brake`, `steer_left`, `steer_right`, `handbrake`, `clutch`, `shift_up`, `shift_down`, `camera` and `reset` if `input.toml` has them, otherwise the movement stick and `jump`. Keys are smoothed, sticks get a curve, a [steering wheel](#steering-wheel) steers directly. |
 | `drive.camera(car, dt)` | Moves the camera. `drive.view` is `chase`, `far`, `bonnet`, `cockpit`, `bumper` or `tv`; the action `camera` changes it. For [replays](https://github.com/skaldengine/packages/blob/main/packages/racing/docs/race.md#replays) and films there are also `heli`, `side`, `wheel`, `back` (from the roof to the rear) and `nose` (from the front onto the windscreen). |
 | `drive.rumble(car)` | Motors of the gamepad: engine, kerbs, sliding, crashes. Part of `input`. |
 | `drive.hud(car)` | Speed, gear, revs, tyres, in the font `race` of [`ui.toml`](https://skaldengine.github.io/skald/docs/texts.html#fonts) if there is one |
@@ -115,7 +134,7 @@ function tick(dt)
 end
 ```
 
-- `drive.pedals(car, input, dt)` turns keys, stick and triggers into pedals and shifts and resets the car. It remembers nothing outside of the car, so the same input always ends the same way.
+- `drive.pedals(car, input, dt)` turns keys, stick, triggers and steering wheel into pedals and shifts and resets the car. It remembers nothing outside of the car, so the same input always ends the same way.
 - `steer = false`: the seat leaves the pedals alone and only cares for camera and rumble.
 - `held`, `limiter`, `auto`, fuel, tyre wear, damage and the slipstream of your own car come from the server. Tyres, `help`, `frail` and a [rebuild](https://github.com/skaldengine/packages/blob/main/packages/racing/docs/racing_game.md#without-the-workshop) do not: change them on both sides.
 - Without `net.move` the client only shows the car, and the pedals take the way there and back.
